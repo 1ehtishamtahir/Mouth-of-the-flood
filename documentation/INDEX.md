@@ -14,6 +14,8 @@ All project documentation, specifications, research artifacts, and standalone de
 | [`SUBMISSION_GUIDE.md`](SUBMISSION_GUIDE.md) | Hackathon rules, listing copy, 2:30 trailer shot list, 10-slide PDF deck outline, judge Q&A |
 | [`LICENSES_AND_PROVENANCE.md`](LICENSES_AND_PROVENANCE.md) | AI usage disclosure, asset provenance ledger, Flite/ElevenLabs licensing guardrails |
 | [`RISK_REGISTER.md`](RISK_REGISTER.md) | Risk matrix, red-team concept sensitivity analysis, and mock jury assessment |
+| [`TODO.md`](TODO.md) | Master task checklist across completed foundation and Phases 0–5 |
+| [`AGENT_LOG.md`](AGENT_LOG.md) | Chronological log of all agent actions, verifications, and commits |
 
 ## Packaged Deliverables
 
