@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="100%" role="img" aria-label="Animated Radio Frequency Divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#031617" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#86d5bf" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#ffae54" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#ff9878" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#031617" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .wave { animation: slide 5s linear infinite; }
+      @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+    </style>
+  </defs>
+  <path class="wave" d="M 0 14 Q 40 2 80 14 T 160 14 T 240 14 T 320 14 T 400 14 T 480 14 T 560 14 T 640 14 T 720 14 T 800 14 T 880 14 T 960 14 T 1040 14 T 1120 14 T 1200 14 T 1280 14 T 1360 14" fill="none" stroke="url(#divGrad)" stroke-width="2"/>
+</svg>

@@ -1,113 +1,155 @@
-# Mouth of the Flood
+<div align="center">
 
-> *Two boats. One frequency. Something else is listening.*
+![Mouth of the Flood — Station 08](assets/banner.svg)
 
-**Mouth of the Flood** is an offline-playable browser deduction and radio-horror puzzle game set at **Station 08** in a flooded delta. You have eight radio transmissions to guide two rescue skiffs—**Noor** and **Pip**—through rising water. Every safe order you send enters a three-call repeater tape. Whenever the flood can splice the **waiting boat's name** from one call with its **next flooded route** from a different call, it broadcasts a counterfeit order to sink that boat.
+<br/>
 
----
+[![Offline Playable](https://img.shields.io/badge/Play-Offline_Single_HTML-ffae54?style=for-the-badge&labelColor=031617)](documentation/Mouth-of-the-Flood.html)
+[![Engine](https://img.shields.io/badge/Engine-Pure_JS_(40_LOC)-86d5bf?style=for-the-badge&labelColor=031617)](ANALYSIS.md)
+[![Charts Verified](https://img.shields.io/badge/Verified-6%2C561_Charts-ff9878?style=for-the-badge&labelColor=031617)](ANALYSIS.md#15-exhaustive-6561-chart-state-space-benchmark-benchjs--resultstxt)
+[![Runtime Cost](https://img.shields.io/badge/Runtime_AI-%240_Inference-86d5bf?style=for-the-badge&labelColor=031617)](#ai-disclosure--provenance)
+[![Build Plan](https://img.shields.io/badge/Roadmap-104h_Build_Plan-ffae54?style=for-the-badge&labelColor=031617)](BUILD_PLAN.md)
 
-## Play Locally (No Install Required)
+<p>
+  <strong>Guide two rescue skiffs through a flooded delta where every radio order gives the water words it can steal.</strong><br/>
+  Eight crossings. Three-call tape memory. One jammer. Zero servers, accounts, or API keys.
+</p>
 
-1. Download or clone this repository.
+[Play Prototype](documentation/Mouth-of-the-Flood.html) · [Deep Analysis](ANALYSIS.md) · [Build Plan](BUILD_PLAN.md) · [Research Report (PDF)](documentation/Flood-Research.pdf)
+
+</div>
+
+![Divider](assets/divider.svg)
+
+## The Core Mechanic — Two-Source Voice Splicing
+
+At **Station 08**, **Noor** and **Pip** take turns crossing four channels each (**Bell**, **Mill**, **Jetty**). Every transmission enters a rolling **3-call repeater tape**. Whenever the flood can combine the **waiting boat's name** from one call with its **next flooded route** from a **different** call, it broadcasts a pitch-shifted (`0.79×`) counterfeit order to sink that boat.
+
+![How the Flood Forges an Order](assets/splice-demo.svg)
+
+### Player Counterplay
+- **Preview before commit**: Select any route to hear both your outgoing call and any resulting counterfeit—with exact source indices (`#n`, `#m`)—before transmitting.
+- **Change course**: Pick the alternate safe route so the forbidden word never enters the 3-call window.
+- **Jam once (`1 / 1`)**: Suppress a fatal counterfeit, knowing your outgoing call **still enters the tape**.
+- **Rewind & Hint**: Rewind freely to any previous snapshot, or query the built-in exhaustive DFS hint solver.
+
+![Divider](assets/divider.svg)
+
+## Instant Local Play
+
+No build step, local server, microphone, or internet connection is required:
+
+1. Clone or download this repository.
 2. Open [`documentation/Mouth-of-the-Flood.html`](documentation/Mouth-of-the-Flood.html) in any modern desktop or mobile browser.
-3. No server, account, microphone, API key, or internet connection is required—all artwork, audio clips, and game logic are bundled into the single HTML file.
 
-**Quick start (`01 · First Light`):**
-1. Select **Bell** for Noor and click **Transmit →**.
-2. Preview **Mill** for Pip to hear the first counterfeit splice (*"Noor, Mill"* slowed to `0.79x`).
-3. Switch to **Jetty** to eliminate the forgery, or spend your single **Jam + send** fuse.
+<details>
+<summary><strong>First 30 Seconds Walkthrough (01 · First Light — Chart <code>20120120</code>)</strong></summary>
 
----
+1. **Turn 1 (Noor)**: Select **Bell** → click **Transmit →**.
+2. **Turn 2 (Pip)**: Select **Mill** to preview the first counterfeit splice (*"Noor (#1), Mill (#2)"* at `0.79×` speed).
+3. **Avoid or Jam**: Switch to **Jetty** to make the counterfeit vanish, or click **Jam + send** to spend your single fuse.
+4. **Win & Adapt**: Dock Noor on call `#7` and Pip on call `#8`, then click **New adaptive chart** to generate a verified puzzle tuned to your hint/rewind count.
 
-## How It Works
+</details>
 
-- **Two alternating boats, eight crossings**: Noor moves on odd-numbered calls (`#1, #3, #5, #7`) and Pip moves on even-numbered calls (`#2, #4, #6, #8`). Each boat needs four safe crossings.
-- **Three route codes**: `Bell` (`0`), `Mill` (`1`), and `Jetty` (`2`). Each turn locks one flooded route, leaving a binary choice between the two safe routes ($2^8 = 256$ route sequences per chart).
-- **The three-call splice rule**:
-  - The repeater remembers your **last three calls** (including the current transmission).
-  - A counterfeit triggers only when the tape contains the **waiting boat's name** in one call and its **next flooded route** in a **different** call.
-  - Once Noor completes her fourth crossing (`#7`), she is docked and immune on `#8`.
-- **Counterplay**:
-  - **Preview** every call before committing to hear and inspect any resulting counterfeit and its two exact source call numbers (`#n` and `#m`).
-  - **Jammer (1 per chart)**: Blocks one counterfeit transmission, though your outgoing call still enters the tape.
-  - **Rewind & Hint**: Rewind freely to any earlier snapshot, or use the built-in exhaustive DFS hint solver to find a guaranteed winning continuation.
-- **Adaptive Chart Director**: Winning a chart unlocks **New adaptive chart**, which counts your hints and rewinds and generates a verified solvable chart matched to one of three solution-density bands:
-  - **Expert** (`0` assists): `1–9` winning paths
-  - **Standard** (`1–2` assists): `10–27` winning paths
-  - **Recovery** (`3+` assists): `28+` winning paths
+![Divider](assets/divider.svg)
 
----
+## Architecture & Runtime Loop
 
-## Curated Charts & State-Space Verification
-
-All $3^8 = 6,561$ possible 8-call charts were exhaustively enumerated in `kit/source/bench.js`:
-
-| Mode | Solvable (≤1 Jam) | Solvable (0 Jams) | Greedy Policy Wins | Exact Random-Policy Mean |
-|---|---:|---:|---:|---:|
-| **`splice`** (actual game) | **5,499** (83.81%) | **2,439** (37.17%) | **3,024** (46.09%) | **9.22%** |
-| **`replay`** (control) | 6,561 (100%) | 6,561 (100%) | 2,304 (35.12%) | 35.12% |
-| **`off`** (no enemy) | 6,561 (100%) | 6,561 (100%) | 6,561 (100%) | 100% |
-
-| Curated Rescue | Chart Code | Winning Routes / 256 | Sample Solution (`!` = Jam) |
-|---|---|---:|---|
-| **01 · First Light** | `20120120` | 28 | `01!012011` |
-| **02 · Undertow** | `20100102` | 12 | `12211!210` |
-| **03 · Black Tide** | `20112102` | 4 | `0202!0210` |
-
----
-
-## Repository Structure
-
-```text
-.
-├── README.md                              # Project overview & quick start
-├── ANALYSIS.md                            # Deep technical breakdown of game mechanics & all files
-├── BUILD_PLAN.md                          # Phased 104-hour engineering & release plan
-└── documentation/
-    ├── Mouth-of-the-Flood.html            # Compiled standalone offline browser prototype (5.05 MB)
-    ├── Flood-Developer-Kit.zip            # Source code, audio/art assets, tests, 18 SVG diagrams, CSV/JSON datasets
-    ├── Flood-Research.docx                # 18-section research, GDD, architecture, risk & submission report
-    └── Flood-Research.pdf                 # PDF export of the research & design report
+```mermaid
+flowchart LR
+    A[8-Digit Chart<br/>20120120] --> B[Preview Route<br/>choose]
+    B --> C{3-Call Tape<br/>Splice Check}
+    C -- Safe --> D[Transmit<br/>advance]
+    C -- Forgery #n + #m --> E[Change Route /<br/>Jam + Send / Rewind]
+    E --> D
+    D --> F{Turn 8<br/>Complete?}
+    F -- No --> B
+    F -- Yes --> G[Adaptive Director<br/>Expert / Standard / Recovery]
+    B -. Need Help .-> H[Exhaustive DFS<br/>Hint Solver]
 ```
 
----
+| Subsystem | Implementation | Complexity / Guarantee |
+|---|---|---|
+| **Splice Adversary** | `core.js → advance()` | Pure immutable transition over 3-call sliding window |
+| **Hint Solver** | `template.html → hint()` | Exhaustive DFS over $\le 2^8 = 256$ binary states |
+| **Adaptive Director** | `core.js → nextChart()` | Rejection sampling + exact `countPaths()` verification into 3 difficulty bands |
+| **Audio Engine** | `template.html → say()` | Serial-cancelled HTML5 Audio queue; `0.79×` pitch-drop reuse of exact clips |
 
-## Reproducing Builds, Tests & Research Scores
+![Divider](assets/divider.svg)
 
-Extract [`documentation/Flood-Developer-Kit.zip`](documentation/Flood-Developer-Kit.zip) and run from the extracted `kit/` directory:
+## Exhaustive State-Space Verification
+
+All **$3^8 = 6,561$** possible 8-call charts were exhaustively benchmarked in `kit/source/bench.js` comparing the real `splice` rule against whole-call `replay` and `off`:
+
+| Enemy Rule | Solvable ($\le 1$ Jam) | Solvable ($0$ Jams) | Greedy Policy Wins | Exact Random-Policy Clear |
+|---|---:|---:|---:|---:|
+| **`splice`** *(game rule)* | **5,499** (`83.81%`) | **2,439** (`37.17%`) | **3,024** (`46.09%`) | **9.22%** |
+| **`replay`** *(control)* | 6,561 (`100%`) | 6,561 (`100%`) | 2,304 (`35.12%`) | 35.12% |
+| **`off`** *(no enemy)* | 6,561 (`100%`) | 6,561 (`100%`) | 6,561 (`100%`) | 100% |
+
+| Curated Rescue | Chart | Winning Paths / 256 | Sample Solution (`!` = Jam) | Difficulty Band |
+|---|---|---:|---|---|
+| **01 · First Light** | `20120120` | 28 | `01!012011` | Recovery (`≥ 28`) |
+| **02 · Undertow** | `20100102` | 12 | `12211!210` | Standard (`10–27`) |
+| **03 · Black Tide** | `20112102` | 4 | `0202!0210` | Expert (`1–9`) |
+
+![Divider](assets/divider.svg)
+
+## Repository Map
+
+```text
+Mouth-of-the-flood/
+├── README.md                              # Project overview & animated visuals
+├── ANALYSIS.md                            # Deep technical breakdown of game mechanics & all 62 files
+├── BUILD_PLAN.md                          # Phased 104-hour engineering & hackathon release plan
+├── assets/
+│   ├── banner.svg                         # Animated Station 08 console hero banner
+│   ├── splice-demo.svg                    # Animated two-call splice diagram
+│   └── divider.svg                        # Animated radio-wave section divider
+└── documentation/
+    ├── Mouth-of-the-Flood.html            # Standalone offline browser prototype (5.05 MB)
+    ├── Flood-Developer-Kit.zip            # Source code, WAV/PNG assets, tests, 18 SVG diagrams, CSV/JSON data
+    ├── Flood-Research.docx                # 18-section GDD, research, architecture, risk & submission report
+    └── Flood-Research.pdf                 # PDF export (~19 pages)
+```
+
+<details>
+<summary><strong>Reproducing Builds, Tests & Research Scores (from <code>Flood-Developer-Kit.zip</code>)</strong></summary>
+
+Extract [`documentation/Flood-Developer-Kit.zip`](documentation/Flood-Developer-Kit.zip), then run:
 
 ```bash
-# 1. Rebuild the standalone HTML from kit/source/
+# Rebuild the standalone single-file HTML
 cd kit/source
 python build.py
 
-# 2. Run Node.js logic, benchmark & regression checks
+# Run Node.js regression, benchmark & path verification
 node verify.js    # 300 seeded adaptive checks + core rule assertions
-node bench.js     # Exhaustive 6,561-chart comparison (splice vs replay vs off)
+node bench.js     # Full 6,561-chart comparison (splice vs replay vs off)
 node check.js     # Winning path enumeration for curated/candidate charts
-node select.js    # Filtered chart candidate pool
+node select.js    # Filtered candidate chart pool
 
-# 3. Run Playwright browser E2E smoke test (requires Playwright + Chromium)
-# Note: test.py writes a screenshot to /tmp/game.png (update path on Windows)
+# Run Playwright Chromium E2E test (update /tmp/game.png path on Windows)
 python test.py
 
-# 4. Reproduce the 30-concept scoring matrix & research CSVs (from kit/)
+# Reproduce 30-concept weighted scoring matrix & research CSVs
 cd ..
 python rank.py
 ```
 
----
+</details>
+
+![Divider](assets/divider.svg)
 
 ## AI Disclosure & Provenance
 
-- **Runtime AI (`$0` inference cost)**: No runtime language model, neural network, or cloud API is used. Runtime intelligence consists of classical deterministic game AI: the exact 3-call splice adversary, an exhaustive DFS counterfactual hint solver, and a rejection-sampled adaptive chart director.
-- **Production Assistance**: Research, design, implementation, tests, documentation, and concept scoring were assisted by ChatGPT / Codex.
-- **Artwork**: Key art (`1536×1024`) was generated with OpenAI image generation.
-- **Audio**: Current prototype voice lines (`0.wav`–`8.wav`) are temporary local **Flite CMU US SLT** TTS clips (`Flite-Notice.txt` included in the developer kit). No real player speech is recorded, and no ElevenLabs audio is included in this build.
-
----
+- **Runtime AI (`$0` inference)**: Zero runtime LLMs, neural models, or external APIs. Runtime intelligence is purely classical deterministic search (3-call splice rule, exhaustive DFS hint solver, rejection-sampled adaptive chart director).
+- **Production Assistance**: Research, design, code, tests, documentation, and concept scoring were assisted by ChatGPT / Codex.
+- **Key Art**: `1536×1024` backdrop produced via OpenAI image generation.
+- **Voice Clips**: Current prototype embeds 9 temporary local **Flite CMU US SLT** TTS clips (`Flite-Notice.txt` included in the kit). No real player speech is collected, and no ElevenLabs audio is included in this build.
 
 ## Project Status
 
-- **Completed**: Playable single-file prototype, deterministic engine, exhaustive 6,561-chart verification, 300-run seeded adaptive test suite, Linux headless Chromium smoke tests, competitive research pack, and full build plan ([`BUILD_PLAN.md`](BUILD_PLAN.md)).
-- **In Progress / Open**: Unpacking source into modular `src/` layout, animated delta wakes & visual source-to-syllable connectors, licensed final voice production, human playtesting (`Playtest.csv`), cross-browser QA, public static hosting, and open-source license selection.
+- **Done**: Offline single-file prototype, pure deterministic engine, exhaustive 6,561-chart benchmark, 300-run seeded adaptive verification, headless Chromium smoke tests, 30-concept research pack, deep analysis ([`ANALYSIS.md`](ANALYSIS.md)), and build plan ([`BUILD_PLAN.md`](BUILD_PLAN.md)).
+- **Next**: Modular `src/` unpack, animated delta wakes & source-to-syllable UI connectors, final licensed voice production, counterbalanced human playtesting (`Playtest.csv`), cross-browser QA, static hosting, and open-source license selection.

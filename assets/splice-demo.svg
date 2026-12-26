@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" width="100%" role="img" aria-label="Animated Two-Call Splice Mechanic Diagram">
+  <defs>
+    <style>
+      .label { font: 700 12px 'Courier New', Consolas, monospace; fill: #86d5bf; letter-spacing: 1.5px; }
+      .call { font: 700 20px Georgia, serif; fill: #f6efd6; }
+      .word-hi { font: 700 20px Georgia, serif; fill: #ffae54; }
+      .word-danger { font: 700 22px Georgia, serif; fill: #ff9878; }
+      .sub { font: 600 12px 'Courier New', Consolas, monospace; fill: #a9d9cc; }
+      .danger-sub { font: 700 12px 'Courier New', Consolas, monospace; fill: #ff9878; }
+      .flow1 { stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+      .flow2 { stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+      .alert-box { animation: alertPulse 2.4s ease-in-out infinite; }
+      .card1 { animation: cardGlow 4.8s ease-in-out infinite; }
+      .card2 { animation: cardGlow 4.8s ease-in-out 1.6s infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+      @keyframes alertPulse { 0%, 100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+      @keyframes cardGlow { 0%, 100% { stroke: #345854; } 35% { stroke: #ffae54; } }
+    </style>
+  </defs>
+
+  <rect width="1100" height="250" rx="14" fill="#031617" stroke="#345854" stroke-width="1.5"/>
+  <text x="28" y="32" class="label">HOW THE FLOOD FORGES AN ORDER  //  CHART 20120120 (FIRST LIGHT)</text>
+
+  <!-- Call #1 Box -->
+  <g transform="translate(28, 56)">
+    <rect class="card1" width="270" height="144" rx="10" fill="#092324" stroke="#345854" stroke-width="2"/>
+    <text x="18" y="28" class="label">CALL #1  ·  YOUR TRANSMISSION</text>
+    <text x="18" y="72" class="word-hi">Noor</text>
+    <text x="72" y="72" class="call">, Bell</text>
+    <rect x="14" y="48" width="56" height="32" rx="6" fill="#ffae54" fill-opacity="0.16" stroke="#ffae54" stroke-dasharray="4 3"/>
+    <text x="18" y="108" class="sub">Status: Safe crossing</text>
+    <text x="18" y="128" class="danger-sub">Stolen word: "Noor" (Name #1)</text>
+  </g>
+
+  <!-- Call #2 Box -->
+  <g transform="translate(342, 56)">
+    <rect class="card2" width="270" height="144" rx="10" fill="#092324" stroke="#345854" stroke-width="2"/>
+    <text x="18" y="28" class="label">CALL #2  ·  PREVIEWED ORDER</text>
+    <text x="18" y="72" class="call">Pip, </text>
+    <text x="64" y="72" class="word-hi">Mill</text>
+    <rect x="59" y="48" width="52" height="32" rx="6" fill="#ffae54" fill-opacity="0.16" stroke="#ffae54" stroke-dasharray="4 3"/>
+    <text x="18" y="108" class="sub">Noor's next closure: ×Mill</text>
+    <text x="18" y="128" class="danger-sub">Stolen word: "Mill" (Route #2)</text>
+  </g>
+
+  <!-- Animated Splice Arcs -->
+  <path class="flow1" d="M 298 110 C 330 220, 620 220, 680 128" fill="none" stroke="#ffae54" stroke-width="2.5"/>
+  <path class="flow2" d="M 612 128 L 680 128" fill="none" stroke="#ff9878" stroke-width="2.5"/>
+
+  <!-- Forged Output Box -->
+  <g transform="translate(684, 56)">
+    <rect class="alert-box" width="388" height="144" rx="10" fill="#2a1414" stroke="#ff9878" stroke-width="2.2"/>
+    <text x="20" y="28" class="danger-sub">⚠ COUNTERFEIT BROADCAST (0.79× SPEED)</text>
+    <text x="20" y="74" class="word-danger">“Noor (#1), Mill (#2)”</text>
+    <text x="20" y="106" class="sub">Different calls → valid splice → sinks Noor</text>
+    <text x="20" y="128" class="label">COUNTERPLAY: Switch to Jetty  |  Jam  |  Rewind</text>
+  </g>
+</svg>
