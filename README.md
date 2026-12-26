@@ -5,17 +5,17 @@
 <br/>
 
 [![Offline Playable](https://img.shields.io/badge/Play-Offline_Single_HTML-ffae54?style=for-the-badge&labelColor=031617)](documentation/Mouth-of-the-Flood.html)
-[![Engine](https://img.shields.io/badge/Engine-Pure_JS_(40_LOC)-86d5bf?style=for-the-badge&labelColor=031617)](ANALYSIS.md)
-[![Charts Verified](https://img.shields.io/badge/Verified-6%2C561_Charts-ff9878?style=for-the-badge&labelColor=031617)](ANALYSIS.md#15-exhaustive-6561-chart-state-space-benchmark-benchjs--resultstxt)
+[![Engine](https://img.shields.io/badge/Engine-Pure_JS_(40_LOC)-86d5bf?style=for-the-badge&labelColor=031617)](documentation/ANALYSIS.md)
+[![Charts Verified](https://img.shields.io/badge/Verified-6%2C561_Charts-ff9878?style=for-the-badge&labelColor=031617)](documentation/ANALYSIS.md#15-exhaustive-6561-chart-state-space-benchmark-benchjs--resultstxt)
 [![Runtime Cost](https://img.shields.io/badge/Runtime_AI-%240_Inference-86d5bf?style=for-the-badge&labelColor=031617)](#ai-disclosure--provenance)
-[![Build Plan](https://img.shields.io/badge/Roadmap-104h_Build_Plan-ffae54?style=for-the-badge&labelColor=031617)](BUILD_PLAN.md)
+[![Build Plan](https://img.shields.io/badge/Roadmap-104h_Build_Plan-ffae54?style=for-the-badge&labelColor=031617)](documentation/BUILD_PLAN.md)
 
 <p>
   <strong>Guide two rescue skiffs through a flooded delta where every radio order gives the water words it can steal.</strong><br/>
   Eight crossings. Three-call tape memory. One jammer. Zero servers, accounts, or API keys.
 </p>
 
-[Play Prototype](documentation/Mouth-of-the-Flood.html) · [Deep Analysis](ANALYSIS.md) · [Build Plan](BUILD_PLAN.md) · [Research Report (PDF)](documentation/Flood-Research.pdf)
+[Play Prototype](documentation/Mouth-of-the-Flood.html) · [Documentation Index](documentation/INDEX.md) · [Deep Analysis](documentation/ANALYSIS.md) · [Build Plan](documentation/BUILD_PLAN.md) · [Research Report (PDF)](documentation/Flood-Research.pdf)
 
 </div>
 
@@ -101,13 +101,20 @@ All **$3^8 = 6,561$** possible 8-call charts were exhaustively benchmarked in `k
 ```text
 Mouth-of-the-flood/
 ├── README.md                              # Project overview & animated visuals
-├── ANALYSIS.md                            # Deep technical breakdown of game mechanics & all 62 files
-├── BUILD_PLAN.md                          # Phased 104-hour engineering & hackathon release plan
 ├── assets/
 │   ├── banner.svg                         # Animated Station 08 console hero banner
 │   ├── splice-demo.svg                    # Animated two-call splice diagram
 │   └── divider.svg                        # Animated radio-wave section divider
 └── documentation/
+    ├── INDEX.md                           # Master documentation index
+    ├── ANALYSIS.md                        # Deep technical breakdown of game mechanics & all files
+    ├── BUILD_PLAN.md                      # Phased 104-hour engineering & hackathon release plan
+    ├── GAME_DESIGN.md                     # Full Game Design Document (rules, charts, art & audio)
+    ├── ARCHITECTURE.md                    # State schema, invariants, solver, replay & hosting model
+    ├── PLAYTEST_PROTOCOL.md               # Counterbalanced playtest design, thresholds & QA checklist
+    ├── SUBMISSION_GUIDE.md                # Hackathon listing copy, trailer script, 10-slide deck & Q&A
+    ├── LICENSES_AND_PROVENANCE.md         # AI disclosure, asset provenance & licensing guardrails
+    ├── RISK_REGISTER.md                   # Risk register, red-team sensitivity & mock jury notes
     ├── Mouth-of-the-Flood.html            # Standalone offline browser prototype (5.05 MB)
     ├── Flood-Developer-Kit.zip            # Source code, WAV/PNG assets, tests, 18 SVG diagrams, CSV/JSON data
     ├── Flood-Research.docx                # 18-section GDD, research, architecture, risk & submission report
@@ -151,5 +158,5 @@ python rank.py
 
 ## Project Status
 
-- **Done**: Offline single-file prototype, pure deterministic engine, exhaustive 6,561-chart benchmark, 300-run seeded adaptive verification, headless Chromium smoke tests, 30-concept research pack, deep analysis ([`ANALYSIS.md`](ANALYSIS.md)), and build plan ([`BUILD_PLAN.md`](BUILD_PLAN.md)).
+- **Done**: Offline single-file prototype, pure deterministic engine, exhaustive 6,561-chart benchmark, 300-run seeded adaptive verification, headless Chromium smoke tests, 30-concept research pack, and full documentation suite ([`documentation/INDEX.md`](documentation/INDEX.md)).
 - **Next**: Modular `src/` unpack, animated delta wakes & source-to-syllable UI connectors, final licensed voice production, counterbalanced human playtesting (`Playtest.csv`), cross-browser QA, static hosting, and open-source license selection.
