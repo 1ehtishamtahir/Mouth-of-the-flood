@@ -1,0 +1,86 @@
+# Mouth of the Flood — Master To-Do List
+
+> Updated after every completed work item. Aligned with [`BUILD_PLAN.md`](BUILD_PLAN.md).
+
+---
+
+## Completed Foundation & Documentation
+
+- [x] Initialize local git repo on `main` and configure GitHub profile (`1ehtishamtahir`)
+- [x] Push initial `documentation/` deliverables to GitHub (`45b8295`)
+- [x] Deep-analyze all project files, rules engine, and 6,561-chart benchmark → [`ANALYSIS.md`](ANALYSIS.md) (`60834d6`)
+- [x] Create 104-hour phased engineering & release build plan → [`BUILD_PLAN.md`](BUILD_PLAN.md) (`35deed1`)
+- [x] Create animated `README.md` with custom Station 08 SVGs (`assets/banner.svg`, `splice-demo.svg`, `divider.svg`) (`fce43c9`)
+- [x] Create [`GAME_DESIGN.md`](GAME_DESIGN.md) (`be716cb`)
+- [x] Create [`ARCHITECTURE.md`](ARCHITECTURE.md) (`adbd66d`)
+- [x] Create [`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md) (`df2216d`)
+- [x] Create [`SUBMISSION_GUIDE.md`](SUBMISSION_GUIDE.md) (`9714cf7`)
+- [x] Create [`LICENSES_AND_PROVENANCE.md`](LICENSES_AND_PROVENANCE.md) (`2472202`)
+- [x] Create [`RISK_REGISTER.md`](RISK_REGISTER.md) (`d47c668`)
+- [x] Sort all `.md` documentation into `documentation/` and add [`INDEX.md`](INDEX.md) (`7a3fd23`, `bfa194a`, `c3a4d0e`)
+- [x] Create master [`TODO.md`](TODO.md) and [`AGENT_LOG.md`](AGENT_LOG.md)
+
+---
+
+## Phase 0 — Unpack, Baseline & Tooling (Dec 27–28)
+
+- [ ] Register on Ultimate AI Game Hackathon page & lock live form requirements
+- [ ] Unpack `documentation/Flood-Developer-Kit.zip` into modular `src/`, `scripts/`, `tests/`, and `data/`
+- [ ] Fix hardcoded `/tmp/game.png` path in Playwright test for Windows + Linux portability
+- [ ] Run baseline verification (`verify.js`, `bench.js`, `check.js`, `e2e.py`) and confirm green pass
+- [ ] Run 3-player blind first-reveal check on `Mouth-of-the-Flood.html`
+
+---
+
+## Phase 1 — Engine Separation & Core Systems (Dec 29 – Jan 1)
+
+- [ ] Split `core.js`, `solver.js`, `app.js`, and `render.js` with zero DOM in `src/engine/`
+- [ ] Implement counterfactual diff helper in `src/engine/solver.js`
+- [ ] Implement versioned replay serializer/validator (`src/engine/replay.js`) + `tests/replay.test.js`
+- [ ] Add hidden `?mode=replay` A/B playtest flag alongside default `splice` mode
+- [ ] Tighten first-turn tutorial & onboarding copy based on blind test feedback
+
+---
+
+## Phase 2 — Visual Clarity, Console & Delta UI (Jan 2–6)
+
+- [ ] Add SVG source-to-syllable connectors (`#n`, `#m`) linking counterfeit words to tape slots
+- [ ] Implement animated 4-buoy lantern wakes for Noor and Pip
+- [ ] Add dry shoreline docked visual state after turn 6 (`i === 7`)
+- [ ] Add Noor (angular hood) and Pip (round cap) side-profile silhouettes
+- [ ] Add jammed signal cut + struck-through counterfeit transcript feedback
+- [ ] Add `prefers-reduced-motion`, keyboard focus restoration, and 360px/1280px visual QA
+
+---
+
+## Phase 3 — Audio Pipeline & Final Voice Production (Jan 7–10)
+
+- [ ] Harden `src/audio/player.js` (per-channel levels, serial cancellation, graceful silent fallback)
+- [ ] Complete voice rights & licensing audit before generating final clips
+- [ ] Produce, trim, and audition final 9+ voice clips across all 6 splice pairs
+- [ ] Retain `audio-flite.py` + `Flite-Notice.txt` as reproducible local fallback
+
+---
+
+## Phase 4 — Gameplay Polish, Adaptive Tuning & Playtesting (Jan 11–21)
+
+- [ ] Add distinct ending variants (perfect silence vs. jammed win vs. loss recap)
+- [ ] Verify safe tape replay (past calls never mutate state or advance turn)
+- [ ] Add counterfactual route-change review on loss/win
+- [ ] Evaluate optional daily seed (cut if behind schedule)
+- [ ] Run 5-novice outside playtest, fix top confusion point, and retest with 2 novices
+- [ ] Run 10–20 participant counterbalanced study (`splice` vs `replay`, audio vs muted) logged in `Playtest.csv`
+- [ ] Measure real frame timings (`< 100 ms` input, `30+ fps`) and missing-audio resilience
+
+---
+
+## Phase 5 — Feature Freeze, Hosting & Submission (Jan 22–31)
+
+- [ ] Feature freeze (Jan 22)
+- [ ] Cross-browser QA (Chrome, Firefox, Safari, physical mobile touch)
+- [ ] Build static web bundle (`dist/web/`) + single-file offline backup (`dist/Mouth-of-the-Flood.html`, `≤ 5.2 MB`)
+- [ ] Add GitHub Actions CI running Node + Playwright tests and root `LICENSE` file
+- [ ] Deploy public staging build (GitHub Pages) and test in signed-out incognito browser
+- [ ] Export 10-slide presentation PDF (`< 50 MB`) and finalize `README.md`
+- [ ] Capture gameplay trailer MP4 (`< 300 MB`), upload to YouTube, verify public link
+- [ ] Submit on hackathon portal by **29 Jan 2027, 18:00 PKT** and retest all links through Jan 31
