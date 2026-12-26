@@ -1,0 +1,36 @@
+Register and capture rules|Save the event checklist and verify team membership
+Test the two-call reveal|Three blind players see Bell then Mill without coaching
+Sketch the tape sources|Each forged word has a readable source number
+Test names and landmarks|Four of five listeners distinguish the five words
+Tighten tutorial|A novice can explain the fake by call three
+Separate engine from view|Node suite still passes after refactor
+Implement visible wakes|Each successful call lights a checkpoint
+Add a dry shoreline|Docked boat stops accepting orders
+Refine console art|Chart stays legible at 360 and 1280 pixels
+Add two survivor portraits|Each transmission identifies speaker by shape
+Record temporary responses|All emotional lines have captions
+Schedule the audio queue|Restart and rewind stop old clips
+Review voice permissions|Log plan and rights before final generation
+Produce final voice clips|Check consistent pace and trim each take
+Implement splice playback|Both forged clip IDs match highlighted sources
+Test generator bands|300 selections pass at fixed seed
+Add ending variants|Distinct perfect and jammed endings
+Implement tape replay|Past calls never advance the tide
+Run first outside test|Five fresh players complete control tasks
+Fix major confusion|Retest worst failure with two novices
+Add optional daily seed|Skip if any unresolved gameplay bug
+Tune counterfactual replay|Show which earlier route changes the outcome
+Run controlled replay test|Compare replay enemy with splice enemy
+Test audio failures|Muted and missing-file sessions remain winnable
+Measure performance|Record real frame timings on two devices
+Run final player study|Collect 10–20 total distinct participants if possible
+Freeze features|No untested assets or new systems
+Cross-browser QA|Check Chrome Firefox Safari and touch or log gaps
+Audit permissions and repo|Attribution ledger complete and no secrets
+Publish staging build|Open address from a clean browser with no sign-in
+Complete README and deck|Verify all links and PDF file size
+Capture game footage|Record two alternate outcomes from same seed
+Edit and upload video|Validate public YouTube link and local backup
+Submit from team page|Save submission receipt by Jan 29 at 18:00 PKT
+Retest remote links|Request support before closing for any blocker
+Watch for organizer changes|Verify locked-in files and preserve a backup

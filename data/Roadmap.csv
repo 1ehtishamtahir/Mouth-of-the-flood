@@ -1,0 +1,37 @@
+﻿Day PKT,Work,Acceptance test,Solo hours,Dependency,Potential blocker,Fallback,Owner for 3
+2026-12-27,Register and capture rules,Save the event checklist and verify team membership,3,Playable slice,Time overrun,Keep tested local build,Gameplay
+2026-12-28,Test the two-call reveal,Three blind players see Bell then Mill without coaching,3,Prior review,Unavailable testers,Record gap and reschedule,Gameplay
+2026-12-29,Sketch the tape sources,Each forged word has a readable source number,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2026-12-30,Test names and landmarks,Four of five listeners distinguish the five words,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2026-12-31,Tighten tutorial,A novice can explain the fake by call three,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-01,Separate engine from view,Node suite still passes after refactor,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-02,Implement visible wakes,Each successful call lights a checkpoint,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-03,Add a dry shoreline,Docked boat stops accepting orders,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-04,Refine console art,Chart stays legible at 360 and 1280 pixels,3,Prior review,Time overrun,Keep tested local build,Art and voice
+2027-01-05,Add two survivor portraits,Each transmission identifies speaker by shape,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-06,Record temporary responses,All emotional lines have captions,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-07,Schedule the audio queue,Restart and rewind stop old clips,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-08,Review voice permissions,Log plan and rights before final generation,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-09,Produce final voice clips,Check consistent pace and trim each take,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-10,Implement splice playback,Both forged clip IDs match highlighted sources,3,Prior review,Asset or API delay,Keep tested local build,Art and voice
+2027-01-11,Test generator bands,300 selections pass at fixed seed,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-12,Add ending variants,Distinct perfect and jammed endings,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-13,Implement tape replay,Past calls never advance the tide,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-14,Run first outside test,Five fresh players complete control tasks,3,Prior review,Unavailable testers,Record gap and reschedule,Gameplay
+2027-01-15,Fix major confusion,Retest worst failure with two novices,3,Prior review,Unavailable testers,Record gap and reschedule,Gameplay
+2027-01-16,Add optional daily seed,Skip if any unresolved gameplay bug,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-17,Tune counterfactual replay,Show which earlier route changes the outcome,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-18,Run controlled replay test,Compare replay enemy with splice enemy,3,Prior review,Unavailable testers,Record gap and reschedule,Gameplay
+2027-01-19,Test audio failures,Muted and missing-file sessions remain winnable,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-20,Measure performance,Record real frame timings on two devices,3,Prior review,Time overrun,Keep tested local build,Gameplay
+2027-01-21,Run final player study,Collect 10–20 total distinct participants if possible,3,Prior review,Unavailable testers,Record gap and reschedule,QA and release
+2027-01-22,Freeze features,No untested assets or new systems,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-23,Cross-browser QA,Check Chrome Firefox Safari and touch or log gaps,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-24,Audit permissions and repo,Attribution ledger complete and no secrets,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-25,Publish staging build,Open address from a clean browser with no sign-in,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-26,Complete README and deck,Verify all links and PDF file size,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-27,Capture game footage,Record two alternate outcomes from same seed,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-28,Edit and upload video,Validate public YouTube link and local backup,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-29,Submit from team page,Save submission receipt by Jan 29 at 18:00 PKT,3,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-30,Retest remote links,Request support before closing for any blocker,1,Prior review,Time overrun,Keep tested local build,QA and release
+2027-01-31,Watch for organizer changes,Verify locked-in files and preserve a backup,1,Prior review,Time overrun,Keep tested local build,QA and release

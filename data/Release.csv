@@ -1,0 +1,12 @@
+Priority,Feature,Estimate hours of 104,Owner,Pass test,Fallback
+Must,Registration and requirements,3,Producer,Account and team confirmed,Contact support
+Must,Core logic and solver,12,Developer,Regression and solver pass,Fixed charts
+Must,Tutorial and preview,12,Designer,8 of 10 understand,Guided first turn
+Must,Sound and captions,9,Audio,Each signal has matching words,Own recorded speech
+Should,Tape and skiff visuals,12,Artist,Follow both source calls,Static source highlights
+Should,Sponsor performance,6,Audio,Documented and licensed final takes,Local voice only
+Could,Daily seed and endings,6,Developer,No regressions in default flow,Cut
+Must,Test and refine,18,QA,Outside playtest and device checks,Record limitations
+Must,Release documentation coverage,10,Producer,Public clean-clone test,Keep working public version
+Must,Presentation and trailer,11,Producer,Video and deck fit limits,Short single-run edit
+Must,Submit and monitor,5,Producer,Receipt and clean browser test,Contact support before close
