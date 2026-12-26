@@ -19,4 +19,11 @@
 | 2026-12-27 00:06 | `bfa194a` | Created Documentation Index | `documentation/INDEX.md` | Done |
 | 2026-12-27 00:06 | `c3a4d0e` | Updated root `README.md` links and repository map for `documentation/` | `README.md` | Done |
 | 2026-12-27 00:08 | `34ed84b` | Created master To-Do List tracking all completed work and Phases 0–5 | `documentation/TODO.md` | Done |
-| 2026-12-27 00:09 | *(this commit)* | Created persistent Agent Activity Log | `documentation/AGENT_LOG.md` | Done |
+| 2026-12-27 00:09 | `686e7d6` | Created persistent Agent Activity Log | `documentation/AGENT_LOG.md` | Done |
+| 2026-12-27 00:09 | `ce5e386` | Updated documentation index with `TODO.md` and `AGENT_LOG.md` | `documentation/INDEX.md` | Done |
+| 2026-12-27 00:11 | `1024072` | Phase 0: Added `.gitignore` for `dist/` and Python caches | `.gitignore` | Done |
+| 2026-12-27 00:11 | `2fb6a2b` | Phase 0: Unpacked `core.js`, `template.html`, `backdrop.png`, `0.wav`–`8.wav`, and `Flite-Notice.txt` into `src/` | `src/**` (13 files) | Done |
+| 2026-12-27 00:11 | `4512a06` | Phase 0: Added `scripts/build-offline.py`, `scripts/audio-flite.py`, and `scripts/rank.py` | `scripts/**` (3 files) | Done |
+| 2026-12-27 00:11 | `a00e0e4` | Phase 0: Added Node verification suite (`verify.js`, `bench.js`, `check.js`, `select.js`) and cross-platform `tests/e2e.py` (fixed `/tmp/game.png` via `tempfile.gettempdir()`) | `tests/**` (5 files) | Done |
+| 2026-12-27 00:11 | `3c6cda4` | Phase 0: Unpacked all 14 research, roadmap, and playtest datasets into `data/` | `data/**` (14 files) | Done |
+| 2026-12-27 00:11 | *(verified)* | Phase 0: Verified `scripts/build-offline.py` byte-for-byte HTML parity (`5,045,938 B`), `node tests/verify.js` (300 adaptive + 4 assertions), `node tests/bench.js` (6,561 charts), `node tests/check.js` (8 charts) | `dist/Mouth-of-the-Flood.html` (gitignored) | PASS |
