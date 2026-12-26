@@ -24,11 +24,11 @@
 
 ## Phase 0 — Unpack, Baseline & Tooling (Dec 27–28)
 
-- [ ] Register on Ultimate AI Game Hackathon page & lock live form requirements
-- [ ] Unpack `documentation/Flood-Developer-Kit.zip` into modular `src/`, `scripts/`, `tests/`, and `data/`
-- [ ] Fix hardcoded `/tmp/game.png` path in Playwright test for Windows + Linux portability
-- [ ] Run baseline verification (`verify.js`, `bench.js`, `check.js`, `e2e.py`) and confirm green pass
-- [ ] Run 3-player blind first-reveal check on `Mouth-of-the-Flood.html`
+- [ ] Register on Ultimate AI Game Hackathon page & lock live form requirements *(manual user step)*
+- [x] Unpack `documentation/Flood-Developer-Kit.zip` into modular `src/`, `scripts/`, `tests/`, and `data/` (`2fb6a2b`, `4512a06`, `a00e0e4`, `3c6cda4`)
+- [x] Fix hardcoded `/tmp/game.png` path in Playwright test for Windows + Linux portability (`a00e0e4`)
+- [x] Run baseline verification (`build-offline.py` byte-for-byte parity, `verify.js`, `bench.js`, `check.js`) — all PASS *(Playwright `e2e.py` pending `pip install playwright`)*
+- [ ] Run 3-player blind first-reveal check on `Mouth-of-the-Flood.html` *(human playtest)*
 
 ---
 
