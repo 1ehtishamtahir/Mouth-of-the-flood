@@ -34,10 +34,10 @@
 
 ## Phase 1 — Engine Separation & Core Systems (Dec 29 – Jan 1)
 
-- [ ] Split `core.js`, `solver.js`, `app.js`, and `render.js` with zero DOM in `src/engine/`
-- [ ] Implement counterfactual diff helper in `src/engine/solver.js`
-- [ ] Implement versioned replay serializer/validator (`src/engine/replay.js`) + `tests/replay.test.js`
-- [ ] Add hidden `?mode=replay` A/B playtest flag alongside default `splice` mode
+- [x] Export `words` and `names` from zero-DOM `src/engine/core.js` (`b9fc929`)
+- [x] Implement pure DFS hint solver & counterfactual diff helper in `src/engine/solver.js` (`6e93636`)
+- [x] Implement versioned replay serializer/validator (`src/engine/replay.js`) + `tests/phase1.test.js` (`c9488a1`, `3495a2c`)
+- [ ] Wire `src/ui/` + `src/audio/` modules and hidden `?mode=replay` A/B playtest flag into the Three.js 3D app
 - [ ] Tighten first-turn tutorial & onboarding copy based on blind test feedback
 
 ---
