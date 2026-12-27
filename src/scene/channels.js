@@ -4,28 +4,29 @@ export const CHANNEL_X = [-5.2, 0, 5.2]; // 0: Bell, 1: Mill, 2: Jetty
 export const TIER_Z = [6.4, 2.2, -2.0, -6.2]; // Crossings 1..4 toward lighthouse
 
 /**
- * Creates 3D Bell / Mill / Jetty channel markers (4 crossing tiers x 3 channels),
- * plus counterfeit danger pulse & jammer shockwave FX.
+ * Creates 3D Bell / Mill / Jetty channel markers (4 tiers x 3 channels)
+ * with raycastable hit targets, counterfeit interference arc & jammer shockwave FX.
  */
 export function createChannels(scene) {
   const group = new THREE.Group();
   scene.add(group);
 
   const buoys = []; // buoys[tier][route]
+  const pickTargets = []; // invisible larger click spheres for easy 3D picking
   const baseMat = new THREE.MeshStandardMaterial({
     color: 0x102c2c,
     roughness: 0.7,
     metalness: 0.3,
   });
 
-  // Subtle submerged channel guide rails
+  // Submerged channel guide rails
   for (let r = 0; r < 3; r++) {
-    const laneGeo = new THREE.PlaneGeometry(0.14, 15.5);
+    const laneGeo = new THREE.PlaneGeometry(0.16, 15.8);
     laneGeo.rotateX(-Math.PI / 2);
     const laneMat = new THREE.MeshBasicMaterial({
       color: 0x345854,
       transparent: true,
-      opacity: 0.26,
+      opacity: 0.28,
       depthWrite: false,
     });
     const lane = new THREE.Mesh(laneGeo, laneMat);
@@ -54,7 +55,7 @@ export function createChannels(scene) {
         emissiveIntensity: 0.8,
         roughness: 0.3,
       });
-      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), beaconMat);
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 12), beaconMat);
       beacon.position.y = 1.05;
       bGroup.add(beacon);
 
@@ -65,17 +66,27 @@ export function createChannels(scene) {
         side: THREE.DoubleSide,
         depthWrite: false,
       });
-      const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.56, 20), ringMat);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.58, 22), ringMat);
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.03;
       bGroup.add(ring);
 
+      // Generous invisible hit sphere for direct 3D mouse clicking
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.15, 8, 8),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.position.y = 0.65;
+      hitMesh.userData = { tier, route: r };
+      bGroup.add(hitMesh);
+      pickTargets.push(hitMesh);
+
       group.add(bGroup);
-      buoys[tier][r] = { group: bGroup, beaconMat, ringMat, state: 'idle' };
+      buoys[tier][r] = { group: bGroup, beaconMat, ringMat, state: 'idle', tier, route: r };
     }
   }
 
-  // Counterfeit Danger Pulse Ring (highlights waiting boat's targeted flooded buoy)
+  // Counterfeit Danger Pulse Ring & 3D Radio Interference Arc
   const spliceRingMat = new THREE.MeshBasicMaterial({
     color: 0xff5a45,
     transparent: true,
@@ -83,16 +94,28 @@ export function createChannels(scene) {
     side: THREE.DoubleSide,
     depthWrite: false,
   });
-  const spliceRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 1.15, 28), spliceRingMat);
+  const spliceRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 1.18, 28), spliceRingMat);
   spliceRing.rotation.x = -Math.PI / 2;
   spliceRing.position.y = 0.09;
   group.add(spliceRing);
 
-  const spliceLight = new THREE.PointLight(0xff4a36, 0, 12, 1.5);
-  spliceLight.position.y = 1.5;
+  const spliceLight = new THREE.PointLight(0xff4a36, 0, 14, 1.5);
+  spliceLight.position.y = 1.6;
   group.add(spliceLight);
 
-  // Jammer Shockwave Ring (bursts outward when Jam + send cancels a forgery)
+  // Curved glowing counterfeit signal arc from Station 08 foreground to threatened buoy
+  const arcSegments = 28;
+  const arcGeo = new THREE.BufferGeometry();
+  arcGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((arcSegments + 1) * 3), 3));
+  const arcMat = new THREE.LineBasicMaterial({
+    color: 0xff6e54,
+    transparent: true,
+    opacity: 0,
+  });
+  const spliceArc = new THREE.Line(arcGeo, arcMat);
+  group.add(spliceArc);
+
+  // Jammer Shockwave Ring
   const jamRingMat = new THREE.MeshBasicMaterial({
     color: 0xffae54,
     transparent: true,
@@ -100,21 +123,33 @@ export function createChannels(scene) {
     side: THREE.DoubleSide,
     depthWrite: false,
   });
-  const jamRing = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.35, 36), jamRingMat);
+  const jamRing = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.4, 36), jamRingMat);
   jamRing.rotation.x = -Math.PI / 2;
   jamRing.position.set(0, 0.14, 1.0);
   group.add(jamRing);
 
-  let jamWaveProgress = 1; // 0..1 when active
+  let jamWaveProgress = 1;
   let spliceActive = false;
+  let activeTier = 0;
+  let activeBlocked = -1;
+  let hoveredRoute = null;
+  let spliceTargetPos = new THREE.Vector3(0, 1.0, 0);
 
   function triggerJamWave() {
     jamWaveProgress = 0;
   }
 
+  function setHoveredRoute(route) {
+    hoveredRoute = route;
+  }
+
+  function isRouteClickable(tier, route) {
+    return tier === activeTier && route !== activeBlocked;
+  }
+
   function sync(state, previewRoute, isCounterfeit) {
-    const activeTier = Math.min(3, Math.floor(state.i / 2));
-    const currentBlocked = state.i < 8 ? Number(state.map[state.i]) : -1;
+    activeTier = Math.min(3, Math.floor(state.i / 2));
+    activeBlocked = state.i < 8 && !state.dead ? Number(state.map[state.i]) : -1;
 
     for (let tier = 0; tier < 4; tier++) {
       for (let r = 0; r < 3; r++) {
@@ -127,7 +162,7 @@ export function createChannels(scene) {
           b.ringMat.color.setHex(0x86d5bf);
           b.ringMat.opacity = 0.25;
         } else if (tier === activeTier && state.i < 8 && !state.dead) {
-          if (r === currentBlocked) {
+          if (r === activeBlocked) {
             b.state = 'blocked';
             b.beaconMat.color.setHex(0xff9878);
             b.beaconMat.emissive.setHex(0xd93829);
@@ -138,16 +173,16 @@ export function createChannels(scene) {
             b.state = 'preview';
             b.beaconMat.color.setHex(0xffd59e);
             b.beaconMat.emissive.setHex(0xffae54);
-            b.beaconMat.emissiveIntensity = 2.1;
+            b.beaconMat.emissiveIntensity = 2.2;
             b.ringMat.color.setHex(0xffae54);
-            b.ringMat.opacity = 0.82;
+            b.ringMat.opacity = 0.85;
           } else {
             b.state = 'safe';
             b.beaconMat.color.setHex(0x86d5bf);
             b.beaconMat.emissive.setHex(0x1f5c52);
             b.beaconMat.emissiveIntensity = 0.95;
             b.ringMat.color.setHex(0x86d5bf);
-            b.ringMat.opacity = 0.35;
+            b.ringMat.opacity = 0.38;
           }
         } else {
           b.state = 'idle';
@@ -160,23 +195,23 @@ export function createChannels(scene) {
       }
     }
 
-    // Position counterfeit danger pulse on the waiting boat's targeted flooded buoy
     const targetTurn = state.dead ? state.i : state.i + 1;
     if ((isCounterfeit || state.dead) && targetTurn < 8) {
       const targetTier = Math.min(3, Math.floor(targetTurn / 2));
       const targetRoute = Number(state.map[targetTurn]);
+      spliceTargetPos.set(CHANNEL_X[targetRoute], 1.1, TIER_Z[targetTier]);
       spliceRing.position.set(CHANNEL_X[targetRoute], 0.1, TIER_Z[targetTier]);
-      spliceLight.position.set(CHANNEL_X[targetRoute], 1.6, TIER_Z[targetTier]);
+      spliceLight.position.set(CHANNEL_X[targetRoute], 1.7, TIER_Z[targetTier]);
       spliceActive = true;
     } else {
       spliceActive = false;
       spliceRingMat.opacity = 0;
       spliceLight.intensity = 0;
+      arcMat.opacity = 0;
     }
   }
 
   function update(dt, t, reducedMotion) {
-    // Gentle buoy bobbing
     for (let tier = 0; tier < 4; tier++) {
       for (let r = 0; r < 3; r++) {
         const b = buoys[tier][r];
@@ -185,30 +220,56 @@ export function createChannels(scene) {
         } else {
           b.group.position.y = 0;
         }
+        const isHovered = tier === activeTier && r === hoveredRoute && b.state !== 'blocked';
+        const targetScale = isHovered ? 1.24 : 1.0;
+        b.group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), Math.min(1, dt * 10));
+
         if (b.state === 'blocked' && !reducedMotion) {
           b.beaconMat.emissiveIntensity = 1.4 + Math.sin(t * 5.2) * 0.7;
         }
       }
     }
 
-    // Counterfeit danger pulse
     if (spliceActive) {
-      const pulse = reducedMotion ? 1.15 : 1.0 + ((t * 1.4) % 1) * 1.4;
+      const pulse = reducedMotion ? 1.15 : 1.0 + ((t * 1.4) % 1) * 1.45;
       spliceRing.scale.setScalar(pulse);
       spliceRingMat.opacity = reducedMotion ? 0.7 : Math.max(0, 0.85 * (1 - ((t * 1.4) % 1)));
-      spliceLight.intensity = reducedMotion ? 5 : 4 + Math.sin(t * 7) * 2.5;
+      spliceLight.intensity = reducedMotion ? 5 : 4.2 + Math.sin(t * 7) * 2.5;
+
+      // Update crackling counterfeit radio arc from foreground repeater to targeted buoy
+      const pos = arcGeo.attributes.position;
+      const start = new THREE.Vector3(0, 3.2, 11.5);
+      for (let k = 0; k <= arcSegments; k++) {
+        const u = k / arcSegments;
+        const x = THREE.MathUtils.lerp(start.x, spliceTargetPos.x, u);
+        const z = THREE.MathUtils.lerp(start.z, spliceTargetPos.z, u);
+        const arch = Math.sin(u * Math.PI) * 3.4;
+        const jitter = reducedMotion ? 0 : Math.sin(u * 22 + t * 18) * 0.16 * Math.sin(u * Math.PI);
+        const y = THREE.MathUtils.lerp(start.y, spliceTargetPos.y, u) + arch + jitter;
+        pos.setXYZ(k, x + jitter * 0.6, y, z);
+      }
+      pos.needsUpdate = true;
+      arcMat.opacity = reducedMotion ? 0.7 : 0.45 + Math.abs(Math.sin(t * 9)) * 0.45;
     }
 
-    // Jammer shockwave expansion
     if (jamWaveProgress < 1) {
       jamWaveProgress = Math.min(1, jamWaveProgress + dt * 1.35);
-      const s = 1 + jamWaveProgress * 16;
+      const s = 1 + jamWaveProgress * 17;
       jamRing.scale.setScalar(s);
-      jamRingMat.opacity = (1 - jamWaveProgress) * 0.85;
+      jamRingMat.opacity = (1 - jamWaveProgress) * 0.88;
     } else {
       jamRingMat.opacity = 0;
     }
   }
 
-  return { group, sync, triggerJamWave, update };
+  return {
+    group,
+    pickTargets,
+    isRouteClickable,
+    setHoveredRoute,
+    sync,
+    triggerJamWave,
+    update,
+    getSpliceTarget: () => (spliceActive ? spliceTargetPos : null),
+  };
 }
