@@ -14,7 +14,8 @@ def data_url(path: Path, mime: str) -> str:
 def main() -> None:
     DIST.mkdir(parents=True, exist_ok=True)
     tpl = (SRC / "template.html").read_text(encoding="utf-8")
-    core = (SRC / "engine" / "core.js").read_text(encoding="utf-8")
+    core_raw = (SRC / "engine" / "core.js").read_text(encoding="utf-8")
+    core = "\n".join(line.removeprefix("export ") for line in core_raw.splitlines())
     art = data_url(SRC / "assets" / "backdrop.png", "image/png")
     audio = [data_url(SRC / "audio" / "clips" / f"{i}.wav", "audio/wav") for i in range(9)]
 

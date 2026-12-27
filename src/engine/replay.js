@@ -1,21 +1,15 @@
 // Pure zero-DOM versioned replay serializer & strict transition validator.
-const core = typeof require !== 'undefined' ? require('./core') : null;
+import { start, advance } from './core.js';
 
-const REPLAY_VERSION = 1;
-const VALID_MODES = ['splice', 'replay', 'off'];
+export const REPLAY_VERSION = 1;
+export const VALID_MODES = ['splice', 'replay', 'off'];
 const MAP_REGEX = /^[0-2]{8}$/;
-
-function getCore() {
-  if (core) return core;
-  return { start, advance };
-}
 
 /**
  * Validates a replay object by checking schema constraints and stepping
  * every [route, jam] pair through advance().
  */
-function validateReplay(payload) {
-  const { start: init, advance: adv } = getCore();
+export function validateReplay(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return { ok: false, error: 'Replay payload must be an object.' };
   }
@@ -33,7 +27,7 @@ function validateReplay(payload) {
     return { ok: false, error: 'Moves must be an array of at most 8 [route, jam] pairs.' };
   }
 
-  let state = init(payload.map);
+  let state = start(payload.map);
   const states = [state];
 
   for (let idx = 0; idx < payload.moves.length; idx++) {
@@ -46,7 +40,7 @@ function validateReplay(payload) {
       return { ok: false, error: `Move #${idx + 1} has invalid route or jam type.` };
     }
     try {
-      state = adv(state, route, jam, mode);
+      state = advance(state, route, jam, mode);
       states.push(state);
     } catch (err) {
       return { ok: false, error: `Illegal move at #${idx + 1}: ${err.message}` };
@@ -68,7 +62,7 @@ function validateReplay(payload) {
 /**
  * Serializes a validated replay into compact JSON.
  */
-function serializeReplay(map, moves, mode = 'splice') {
+export function serializeReplay(map, moves, mode = 'splice') {
   const payload = { version: REPLAY_VERSION, map, mode, moves };
   const check = validateReplay(payload);
   if (!check.ok) {
@@ -80,7 +74,7 @@ function serializeReplay(map, moves, mode = 'splice') {
 /**
  * Parses and validates a JSON replay string.
  */
-function parseReplay(jsonString) {
+export function parseReplay(jsonString) {
   if (typeof jsonString !== 'string') {
     return { ok: false, error: 'Replay input must be a JSON string.' };
   }
@@ -89,14 +83,4 @@ function parseReplay(jsonString) {
   } catch (err) {
     return { ok: false, error: `Invalid JSON: ${err.message}` };
   }
-}
-
-if (typeof module !== 'undefined') {
-  module.exports = {
-    REPLAY_VERSION,
-    VALID_MODES,
-    validateReplay,
-    serializeReplay,
-    parseReplay,
-  };
 }

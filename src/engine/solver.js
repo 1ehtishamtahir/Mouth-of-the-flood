@@ -1,10 +1,5 @@
 // Pure zero-DOM counterfactual DFS solver and explanation helper.
-const core = typeof require !== 'undefined' ? require('./core') : null;
-
-function getCore() {
-  if (core) return core;
-  return { advance, choices, words, names };
-}
+import { advance, choices, words, names } from './core.js';
 
 /**
  * Exhaustive DFS over the remaining binary decision tree (<= 256 leaves).
@@ -12,14 +7,13 @@ function getCore() {
  * and the single jammer fuse is still available.
  * @returns {Array<[number, boolean]> | null}
  */
-function solve(state, mode = 'splice') {
-  const { advance: adv, choices: ch } = getCore();
+export function solve(state, mode = 'splice') {
   if (state.dead) return null;
   if (state.i === 8) return [];
-  for (const r of ch(state)) {
-    const v = adv(state, r, false, mode);
+  for (const r of choices(state)) {
+    const v = advance(state, r, false, mode);
     const jam = Boolean(v.dead && state.fuse);
-    const next = jam ? adv(state, r, true, mode) : v;
+    const next = jam ? advance(state, r, true, mode) : v;
     const suffix = solve(next, mode);
     if (suffix) return [[r, jam], ...suffix];
   }
@@ -29,8 +23,7 @@ function solve(state, mode = 'splice') {
 /**
  * Returns structured hint output for the UI.
  */
-function hintMessage(state, mode = 'splice') {
-  const { words: w } = getCore();
+export function hintMessage(state, mode = 'splice') {
   const path = solve(state, mode);
   if (!path || path.length === 0) {
     return {
@@ -43,7 +36,7 @@ function hintMessage(state, mode = 'splice') {
   return {
     solvable: true,
     move: { route, jam },
-    text: `Try ${w[route]}${jam ? ' with the jammer.' : ' without jamming.'}`,
+    text: `Try ${words[route]}${jam ? ' with the jammer.' : ' without jamming.'}`,
   };
 }
 
@@ -51,20 +44,19 @@ function hintMessage(state, mode = 'splice') {
  * Explains why a candidate route triggers (or avoids) a counterfeit and
  * checks whether the alternate legal route eliminates the forgery.
  */
-function analyzeCounterfactual(state, route, mode = 'splice') {
-  const { advance: adv, choices: ch, words: w, names: n } = getCore();
-  const next = adv(state, route, false, mode);
+export function analyzeCounterfactual(state, route, mode = 'splice') {
+  const next = advance(state, route, false, mode);
   const activeBoat = state.i % 2;
   const idleBoat = 1 - activeBoat;
-  const altRoute = ch(state).find((r) => r !== route);
-  const altNext = altRoute !== undefined ? adv(state, altRoute, false, mode) : null;
+  const altRoute = choices(state).find((r) => r !== route);
+  const altNext = altRoute !== undefined ? advance(state, altRoute, false, mode) : null;
 
   if (!next.attack) {
     return {
       isAttack: false,
-      activeBoat: n[activeBoat],
-      idleBoat: n[idleBoat],
-      routeWord: w[route],
+      activeBoat: names[activeBoat],
+      idleBoat: names[idleBoat],
+      routeWord: words[route],
       attack: null,
       safeAlternative: altNext && !altNext.attack ? altRoute : null,
       canJam: false,
@@ -78,7 +70,7 @@ function analyzeCounterfactual(state, route, mode = 'splice') {
 
   let actionHint;
   if (safeAlternative !== null) {
-    actionHint = `Switch to ${w[safeAlternative]} to break the splice${state.fuse ? ', or jam.' : '.'}`;
+    actionHint = `Switch to ${words[safeAlternative]} to break the splice${state.fuse ? ', or jam.' : '.'}`;
   } else if (state.fuse) {
     actionHint = 'Both legal routes trigger a fake. Jam or rewind an earlier call.';
   } else {
@@ -87,21 +79,17 @@ function analyzeCounterfactual(state, route, mode = 'splice') {
 
   return {
     isAttack: true,
-    activeBoat: n[activeBoat],
-    idleBoat: n[idleBoat],
-    routeWord: w[route],
+    activeBoat: names[activeBoat],
+    idleBoat: names[idleBoat],
+    routeWord: words[route],
     forgedRoute,
-    forgedRouteWord: w[forgedRoute],
+    forgedRouteWord: words[forgedRoute],
     attack: [nameTurn, routeTurn],
-    nameSource: { turn: nameTurn, callNumber: nameTurn + 1, word: n[idleBoat] },
-    routeSource: { turn: routeTurn, callNumber: routeTurn + 1, word: w[forgedRoute] },
+    nameSource: { turn: nameTurn, callNumber: nameTurn + 1, word: names[idleBoat] },
+    routeSource: { turn: routeTurn, callNumber: routeTurn + 1, word: words[forgedRoute] },
     safeAlternative,
-    safeAlternativeWord: safeAlternative !== null ? w[safeAlternative] : null,
+    safeAlternativeWord: safeAlternative !== null ? words[safeAlternative] : null,
     canJam: Boolean(state.fuse),
-    explanation: `Fake · ${n[idleBoat]} (#${nameTurn + 1}), ${w[forgedRoute]} (#${routeTurn + 1}). ${actionHint}`,
+    explanation: `Fake · ${names[idleBoat]} (#${nameTurn + 1}), ${words[forgedRoute]} (#${routeTurn + 1}). ${actionHint}`,
   };
-}
-
-if (typeof module !== 'undefined') {
-  module.exports = { solve, hintMessage, analyzeCounterfactual };
 }
