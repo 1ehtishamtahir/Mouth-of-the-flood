@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mouth of the Flood • Station 08 (3D)</title>
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="viewport-wrap" aria-label="3D Flooded Delta Viewport">
+      <div id="delta-canvas"></div>
+      <div class="viewport-overlay">
+        <header class="brand">
+          <small>● Delta Radio &nbsp;/&nbsp; Station 08 &nbsp;/&nbsp; 3D Live</small>
+          <h1>Mouth of<br />the Flood</h1>
+          <p>Two boats. One frequency. Something else is listening.</p>
+        </header>
+        <div class="channel-legend" aria-hidden="true">
+          <div class="channel-pill">0 · Bell</div>
+          <div class="channel-pill">1 · Mill</div>
+          <div class="channel-pill">2 · Jetty</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="console" aria-label="Station 08 Radio Console">
+      <nav>
+        <select id="stage" aria-label="Rescue mission">
+          <option>01 · First light</option>
+          <option>02 · Undertow</option>
+          <option>03 · Black tide</option>
+        </select>
+        <button type="button" id="undo">Rewind</button>
+        <button type="button" id="reset">Restart</button>
+        <button type="button" id="mute">Sound on</button>
+      </nav>
+      <hr />
+
+      <div id="game" aria-live="polite"></div>
+
+      <details>
+        <summary>How does the flood cheat?</summary>
+        <p>Noor and Pip take turns crossing four channels each. Each column marks the flooded route for that turn.</p>
+        <p>The repeater remembers the last three calls. If it can pair the waiting boat's name from one call with its next flooded route from a different call, it broadcasts a 0.79× counterfeit order to sink that boat.</p>
+        <p>Preview every route first. Switch routes, spend your single jammer, or rewind freely. All orders are captioned. No data leaves the page.</p>
+      </details>
+
+      <details>
+        <summary>Audio &amp; motion settings</summary>
+        <div class="audio-controls">
+          <label>Outgoing voice <input id="vol-voice" type="range" min="0" max="1" step="0.05" value="0.95" /></label>
+          <label>Counterfeit echo <input id="vol-fake" type="range" min="0" max="1" step="0.05" value="0.95" /></label>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <input id="motion-toggle" type="checkbox" /> Reduce 3D motion
+        </label>
+      </details>
+
+      <small>Station log · latest first</small>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
