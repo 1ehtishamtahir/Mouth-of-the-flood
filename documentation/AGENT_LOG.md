@@ -35,3 +35,5 @@
 | 2026-12-27 13:23 | `6e93636` | Phase 1: Added zero-DOM DFS solver (`solve`, `hintMessage`) and counterfactual analyzer (`analyzeCounterfactual`) | `src/engine/solver.js` | Done |
 | 2026-12-27 13:23 | `c9488a1` | Phase 1: Added versioned replay serializer & strict transition validator (`validateReplay`, `serializeReplay`, `parseReplay`) | `src/engine/replay.js` | Done |
 | 2026-12-27 13:23 | `3495a2c` | Phase 1: Added unit test suite covering solver, counterfactuals, A/B replay vs splice mode, and malformed replay rejection — all PASS alongside `verify.js` | `tests/phase1.test.js` | PASS |
+| 2026-12-27 13:24 | `fa8d384`, `8ea05cb` | Updated `TODO.md` and `AGENT_LOG.md` after Phase 1 | `documentation/TODO.md`, `AGENT_LOG.md` | Done |
+| 2026-12-27 13:25 | *(verified)* | Full test & benchmark run: `verify.js` (PASS), `phase1.test.js` (PASS), `bench.js` (6,561 charts PASS), `check.js` (8 charts PASS), `select.js` (55 pool PASS), `build-offline.py` (`5,045,950 B` PASS), `rank.py` (zero CSV drift PASS); `e2e.py` skipped (`playwright` not installed) | All test & build scripts | 7/7 PASS |
