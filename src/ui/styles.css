@@ -314,6 +314,43 @@ details {
   color: var(--coral);
 }
 
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font: 700 11px monospace;
+  letter-spacing: 0.1em;
+}
+
+.badge-perfect {
+  background: #173e37;
+  color: #90dfb0;
+  border: 1px solid var(--mint);
+}
+
+.badge-jammed {
+  background: #2f2514;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+}
+
+.badge-loss {
+  background: #3a1816;
+  color: var(--coral);
+  border: 1px solid var(--coral);
+}
+
+.recovery-note {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #0d2a2b;
+  border-left: 3px solid var(--mint);
+  font: 600 12.5px monospace;
+  color: var(--mint);
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
