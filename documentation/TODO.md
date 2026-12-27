@@ -49,6 +49,8 @@
 - [x] Build 3D Bell/Mill/Jetty channels, 4-tier buoys (coral flooded vs mint/amber safe), splice pulse & jammer shockwave FX (`src/scene/channels.js`) (`1763db5`)
 - [x] Build 3D rescue skiffs (Noor & Pip) with lanterns, wakes, smooth crossing travel, dry shoreline dock on turn 6, and capsize/sink animation (`src/scene/boats.js`) (`ccc7ab3`)
 - [x] Add SVG source-to-syllable connectors (`#n`, `#m`), Noor/Pip silhouettes, and jammed strike-through transcript (`src/ui/visuals.js`, `src/ui/app.js`) (`8e1d263`, `550a663`, `da1b036`)
+- [x] Add 3D raycasted buoy hover/click selection, storm lightning, counterfeit 3D radio interference arcs, dynamic threat/victory camera & impact shake (`036f18d`, `bb76ec7`, `95f8f61`)
+- [x] Add live Station 08 radio oscilloscope (`src/ui/oscilloscope.js`) and keyboard shortcuts (`1`/`2`/`3`, `Enter`, `J`, `Z`, `H`, `R`, `M`) (`4d3e160`, `0ec36a4`)
 - [x] Build Vite production bundle (`dist/web/`) + verify Node regression & offline build parity *(manual visual/device QA at 360px/1280px & 30+ fps check remaining)*
 
 ---
