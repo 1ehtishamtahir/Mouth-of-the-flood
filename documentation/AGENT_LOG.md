@@ -27,3 +27,6 @@
 | 2026-12-27 00:11 | `a00e0e4` | Phase 0: Added Node verification suite (`verify.js`, `bench.js`, `check.js`, `select.js`) and cross-platform `tests/e2e.py` (fixed `/tmp/game.png` via `tempfile.gettempdir()`) | `tests/**` (5 files) | Done |
 | 2026-12-27 00:11 | `3c6cda4` | Phase 0: Unpacked all 14 research, roadmap, and playtest datasets into `data/` | `data/**` (14 files) | Done |
 | 2026-12-27 00:11 | *(verified)* | Phase 0: Verified `scripts/build-offline.py` byte-for-byte HTML parity (`5,045,938 B`), `node tests/verify.js` (300 adaptive + 4 assertions), `node tests/bench.js` (6,561 charts), `node tests/check.js` (8 charts) | `dist/Mouth-of-the-Flood.html` (gitignored) | PASS |
+| 2026-12-27 00:12 | `b77d97f` | Updated `TODO.md` after Phase 0 completion | `documentation/TODO.md` | Done |
+| 2026-12-27 00:12 | `1276a1e` | Updated `AGENT_LOG.md` with Phase 0 commits and test results | `documentation/AGENT_LOG.md` | Done |
+| 2026-12-27 13:20 | `13dd6bd`, `11fe23d`, `d71f901` | Pivoted visual layer to **Three.js 3D** across `BUILD_PLAN.md`, `ARCHITECTURE.md`, and `GAME_DESIGN.md` (keeping pure deterministic `core.js` engine intact) | `documentation/BUILD_PLAN.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md` | Done |
