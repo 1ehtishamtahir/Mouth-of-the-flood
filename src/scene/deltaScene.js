@@ -29,32 +29,36 @@ export function createDeltaScene(container, { onSelectRoute } = {}) {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(container.clientWidth || 800, container.clientHeight || 600);
-  renderer.setClearColor(0x031617, 1);
+  renderer.setClearColor(0x062024, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.16;
+  renderer.toneMappingExposure = 1.42;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x031617, 0.031);
+  scene.fog = new THREE.FogExp2(0x062024, 0.017);
 
   const camera = new THREE.PerspectiveCamera(
-    46,
+    48,
     (container.clientWidth || 800) / (container.clientHeight || 600),
     0.1,
-    120
+    140
   );
-  const baseCamPos = new THREE.Vector3(0, 9.4, 15.2);
-  const baseLookAt = new THREE.Vector3(0, 0.2, -2.6);
+  // Framed so the entire delta (lighthouse -> buoys -> boats) sits cleanly above the slim bottom bar
+  const baseCamPos = new THREE.Vector3(0, 12.6, 17.8);
+  const baseLookAt = new THREE.Vector3(0, -1.6, 1.6);
   const curLookAt = baseLookAt.clone();
   const targetLookAt = baseLookAt.clone();
   camera.position.copy(baseCamPos);
   camera.lookAt(curLookAt);
 
-  // Midnight storm lighting
-  scene.add(new THREE.HemisphereLight(0x86d5bf, 0x031617, 0.58));
-  const moon = new THREE.DirectionalLight(0xa7d9cc, 0.92);
-  moon.position.set(-10, 18, 8);
+  // Crisp moonlit storm lighting so water, skiffs, buoys & landmarks pop clearly
+  scene.add(new THREE.HemisphereLight(0xb2f0e4, 0x0c3438, 1.45));
+  const moon = new THREE.DirectionalLight(0xdff8f2, 1.85);
+  moon.position.set(-10, 20, 10);
   scene.add(moon);
+  const rim = new THREE.DirectionalLight(0xffae54, 0.55);
+  rim.position.set(12, 8, -14);
+  scene.add(rim);
 
   const water = createWaterEnvironment(scene);
   const channels = createChannels(scene);
@@ -140,8 +144,8 @@ export function createDeltaScene(container, { onSelectRoute } = {}) {
       } else {
         const splicePos = channels.getSpliceTarget();
         if (splicePos) {
-          desiredPos.set(splicePos.x * 0.32, 8.2, 13.4);
-          targetLookAt.set(splicePos.x * 0.45, 0.3, splicePos.z * 0.5 - 1.4);
+          desiredPos.set(splicePos.x * 0.25, 11.4, 16.2);
+          targetLookAt.set(splicePos.x * 0.35, -1.4, splicePos.z * 0.4 + 1.2);
         } else {
           desiredPos.set(
             baseCamPos.x + mouseX * 0.95 + Math.sin(t * 0.35) * 0.22,

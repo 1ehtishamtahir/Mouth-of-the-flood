@@ -21,10 +21,10 @@ export function createWaterEnvironment(scene) {
   }
 
   const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x052426,
-    emissive: 0x021214,
-    roughness: 0.24,
-    metalness: 0.68,
+    color: 0x0c454a,
+    emissive: 0x052327,
+    roughness: 0.22,
+    metalness: 0.55,
     flatShading: true,
   });
   const waterMesh = new THREE.Mesh(waterGeo, waterMat);
@@ -33,9 +33,9 @@ export function createWaterEnvironment(scene) {
 
   // 2. Dry Shoreline & Lighthouse Dock (z = -11.5)
   const dockMat = new THREE.MeshStandardMaterial({
-    color: 0x16292a,
-    roughness: 0.88,
-    metalness: 0.1,
+    color: 0x244244,
+    roughness: 0.8,
+    metalness: 0.12,
   });
   const shoreline = new THREE.Mesh(new THREE.BoxGeometry(17, 1.3, 4.4), dockMat);
   shoreline.position.set(0, -0.25, -11.8);
@@ -61,8 +61,8 @@ export function createWaterEnvironment(scene) {
 
   // Lighthouse Tower
   const towerMat = new THREE.MeshStandardMaterial({
-    color: 0x1d3435,
-    roughness: 0.7,
+    color: 0x355c5e,
+    roughness: 0.6,
     metalness: 0.15,
   });
   const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.05, 6.2, 10), towerMat);
@@ -87,7 +87,7 @@ export function createWaterEnvironment(scene) {
   const beamMat = new THREE.MeshBasicMaterial({
     color: 0xffae54,
     transparent: true,
-    opacity: 0.1,
+    opacity: 0.16,
     side: THREE.DoubleSide,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -96,15 +96,15 @@ export function createWaterEnvironment(scene) {
   beamMesh.rotation.x = 0.22;
   beaconPivot.add(beamMesh);
 
-  const lighthouseLight = new THREE.PointLight(0xffae54, 13, 28, 1.5);
+  const lighthouseLight = new THREE.PointLight(0xffae54, 28, 38, 1.3);
   lighthouseLight.position.set(0, 6.4, -11.5);
   group.add(lighthouseLight);
 
   // 3. Submerged Rooftops, Pilings & Water Tower Silhouettes
   const ruinMat = new THREE.MeshStandardMaterial({
-    color: 0x0b2224,
-    roughness: 0.9,
-    metalness: 0.08,
+    color: 0x19393c,
+    roughness: 0.85,
+    metalness: 0.1,
   });
   const rooftops = [
     [-11.5, 0.2, 3.5, 2.8, 1.4, 2.2, 0.12],
@@ -220,7 +220,7 @@ export function createWaterEnvironment(scene) {
       lightningLight.intensity = 0;
     }
 
-    waterMat.emissive.setHex(dangerLevel > 0.2 ? 0x1e0809 : 0x021214);
+    waterMat.emissive.setHex(dangerLevel > 0.2 ? 0x2a0b0d : 0x052327);
   }
 
   return { group, triggerLightning, update };
