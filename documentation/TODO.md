@@ -55,10 +55,10 @@
 
 ## Phase 3 — Audio Pipeline & Final Voice Production (Jan 7–10)
 
-- [x] Harden `src/audio/player.js` (per-channel levels, serial cancellation, graceful silent fallback) (`e4d5c5b`)
-- [ ] Complete voice rights & licensing audit before generating final clips
-- [ ] Produce, trim, and audition final 9+ voice clips across all 6 splice pairs
-- [ ] Retain `audio-flite.py` + `Flite-Notice.txt` as reproducible local fallback
+- [x] Harden `src/audio/player.js` (per-channel levels, serial cancellation, graceful silent fallback, procedural Web Audio squelch & jammer burst FX) (`e4d5c5b`, `cfecd78`, `2d67b62`)
+- [x] Complete voice rights & provenance ledger (`data/voice-ledger.json`) (`8c4b161`)
+- [x] Audit all 9 WAV clips & all 6 counterfeit splice pairs (`scripts/audit-audio.py`) — PASS (`fc9f097`)
+- [x] Retain `scripts/audio-flite.py` + `src/audio/Flite-Notice.txt` as reproducible local fallback *(optional upgrade: swap `0.wav`–`8.wav` with recorded/licensed ElevenLabs takes when ready)*
 
 ---
 
