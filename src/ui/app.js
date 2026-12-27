@@ -76,7 +76,7 @@ function send(jam) {
   else if (n.attack) clips.push(7);
   else if (n.i === 7) clips.push(5);
 
-  audio.say(clips);
+  audio.say(clips, { jamBurst: Boolean(jam && n.attack) });
   hist.push(n);
   moves.push([pick, Boolean(jam)]);
   pick = null;
