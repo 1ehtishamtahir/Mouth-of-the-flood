@@ -42,14 +42,14 @@
 
 ---
 
-## Phase 2 — Visual Clarity, Console & Delta UI (Jan 2–6)
+## Phase 2 — Three.js 3D Delta World & Station 08 Console HUD (Jan 2–6)
 
-- [ ] Add SVG source-to-syllable connectors (`#n`, `#m`) linking counterfeit words to tape slots
-- [ ] Implement animated 4-buoy lantern wakes for Noor and Pip
-- [ ] Add dry shoreline docked visual state after turn 6 (`i === 7`)
-- [ ] Add Noor (angular hood) and Pip (round cap) side-profile silhouettes
-- [ ] Add jammed signal cut + struck-through counterfeit transcript feedback
-- [ ] Add `prefers-reduced-motion`, keyboard focus restoration, and 360px/1280px visual QA
+- [ ] Set up Three.js 3D scene core (`src/scene/deltaScene.js`): WebGLRenderer, midnight petrol fog, camera, resize, WebGL fallback, `prefers-reduced-motion`
+- [ ] Build animated 3D flooded water, submerged rooftops, rotating lighthouse beacon & storm rain/mist (`src/scene/water.js`)
+- [ ] Build 3D Bell/Mill/Jetty channels, 4-tier buoys (coral flooded vs mint/amber safe), splice pulse & jammer shockwave FX (`src/scene/channels.js`)
+- [ ] Build 3D rescue skiffs (Noor & Pip) with lanterns, wakes, smooth crossing travel, dry shoreline dock on turn 6, and capsize/sink animation (`src/scene/boats.js`)
+- [ ] Add SVG source-to-syllable connectors (`#n`, `#m`), Noor/Pip silhouettes, and jammed strike-through transcript (`src/ui/visuals.js`)
+- [ ] Verify keyboard focus restoration, `< 100 ms` input, `30+ fps` WebGL, and 360px/1280px responsive HUD layout
 
 ---
 
