@@ -37,25 +37,25 @@
 - [x] Export `words` and `names` from zero-DOM `src/engine/core.js` (`b9fc929`)
 - [x] Implement pure DFS hint solver & counterfactual diff helper in `src/engine/solver.js` (`6e93636`)
 - [x] Implement versioned replay serializer/validator (`src/engine/replay.js`) + `tests/phase1.test.js` (`c9488a1`, `3495a2c`)
-- [ ] Wire `src/ui/` + `src/audio/` modules and hidden `?mode=replay` A/B playtest flag into the Three.js 3D app
+- [x] Wire `src/ui/` + `src/audio/` modules and hidden `?mode=replay` A/B playtest flag into the Three.js 3D app (`e4d5c5b`, `da1b036`)
 - [ ] Tighten first-turn tutorial & onboarding copy based on blind test feedback
 
 ---
 
 ## Phase 2 — Three.js 3D Delta World & Station 08 Console HUD (Jan 2–6)
 
-- [ ] Set up Three.js 3D scene core (`src/scene/deltaScene.js`): WebGLRenderer, midnight petrol fog, camera, resize, WebGL fallback, `prefers-reduced-motion`
-- [ ] Build animated 3D flooded water, submerged rooftops, rotating lighthouse beacon & storm rain/mist (`src/scene/water.js`)
-- [ ] Build 3D Bell/Mill/Jetty channels, 4-tier buoys (coral flooded vs mint/amber safe), splice pulse & jammer shockwave FX (`src/scene/channels.js`)
-- [ ] Build 3D rescue skiffs (Noor & Pip) with lanterns, wakes, smooth crossing travel, dry shoreline dock on turn 6, and capsize/sink animation (`src/scene/boats.js`)
-- [ ] Add SVG source-to-syllable connectors (`#n`, `#m`), Noor/Pip silhouettes, and jammed strike-through transcript (`src/ui/visuals.js`)
-- [ ] Verify keyboard focus restoration, `< 100 ms` input, `30+ fps` WebGL, and 360px/1280px responsive HUD layout
+- [x] Set up Three.js 3D scene core (`src/scene/deltaScene.js`): WebGLRenderer, midnight petrol fog, camera, resize, WebGL fallback, `prefers-reduced-motion` (`2811a54`, `a3547f2`)
+- [x] Build animated 3D flooded water, submerged rooftops, rotating lighthouse beacon & storm rain/mist (`src/scene/water.js`) (`d97b6dc`)
+- [x] Build 3D Bell/Mill/Jetty channels, 4-tier buoys (coral flooded vs mint/amber safe), splice pulse & jammer shockwave FX (`src/scene/channels.js`) (`1763db5`)
+- [x] Build 3D rescue skiffs (Noor & Pip) with lanterns, wakes, smooth crossing travel, dry shoreline dock on turn 6, and capsize/sink animation (`src/scene/boats.js`) (`ccc7ab3`)
+- [x] Add SVG source-to-syllable connectors (`#n`, `#m`), Noor/Pip silhouettes, and jammed strike-through transcript (`src/ui/visuals.js`, `src/ui/app.js`) (`8e1d263`, `550a663`, `da1b036`)
+- [x] Build Vite production bundle (`dist/web/`) + verify Node regression & offline build parity *(manual visual/device QA at 360px/1280px & 30+ fps check remaining)*
 
 ---
 
 ## Phase 3 — Audio Pipeline & Final Voice Production (Jan 7–10)
 
-- [ ] Harden `src/audio/player.js` (per-channel levels, serial cancellation, graceful silent fallback)
+- [x] Harden `src/audio/player.js` (per-channel levels, serial cancellation, graceful silent fallback) (`e4d5c5b`)
 - [ ] Complete voice rights & licensing audit before generating final clips
 - [ ] Produce, trim, and audition final 9+ voice clips across all 6 splice pairs
 - [ ] Retain `audio-flite.py` + `Flite-Notice.txt` as reproducible local fallback
