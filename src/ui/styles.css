@@ -351,6 +351,20 @@ details {
   color: var(--mint);
 }
 
+.qa-hud {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 30;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: rgba(3, 22, 23, 0.88);
+  border: 1px solid var(--mint);
+  font: 700 11px monospace;
+  color: var(--mint);
+  pointer-events: none;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;

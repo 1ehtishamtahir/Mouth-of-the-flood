@@ -5,6 +5,7 @@ import { serializeReplay } from '../engine/replay.js';
 import { createAudioPlayer } from '../audio/player.js';
 import { createDeltaScene } from '../scene/deltaScene.js';
 import { skipperSilhouette, renderSpliceConnectors } from './visuals.js';
+import { createTelemetry } from './telemetry.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,9 +16,11 @@ const maps = [...CURATED_MAPS];
 const params = new URLSearchParams(window.location.search);
 const rawMode = params.get('mode');
 const gameMode = ['splice', 'replay', 'off'].includes(rawMode) ? rawMode : 'splice';
+const qaEnabled = params.get('qa') === '1';
 
 const audio = createAudioPlayer();
 const scene3d = createDeltaScene($('delta-canvas'));
+const telemetry = createTelemetry({ mode: gameMode, qaEnabled });
 
 let assists = 0;
 let hist = [];
@@ -32,20 +35,24 @@ function fresh() {
   moves = [];
   pick = null;
   lastJammedFake = null;
+  telemetry.recordChartStart();
   draw();
 }
 
 function choose(route) {
-  pick = route;
-  lastJammedFake = null;
-  const s = hist[hist.length - 1];
-  const clips = [s.i % 2, route + 2];
-  const next = advance(s, route, false, gameMode);
-  if (next.attack) {
-    clips.push(11 - (s.i % 2), 12 + Number(s.map[s.i + 1]));
-  }
-  audio.say(clips);
-  draw();
+  telemetry.measureInput(() => {
+    telemetry.recordFirstChoice();
+    pick = route;
+    lastJammedFake = null;
+    const s = hist[hist.length - 1];
+    const clips = [s.i % 2, route + 2];
+    const next = advance(s, route, false, gameMode);
+    if (next.attack) {
+      clips.push(11 - (s.i % 2), 12 + Number(s.map[s.i + 1]));
+    }
+    audio.say(clips);
+    draw();
+  });
 }
 
 function send(jam) {
@@ -86,7 +93,8 @@ function send(jam) {
 
 function requestHint() {
   assists++;
-  const h = hintMessage(hist[hist.length - 1], gameMode);
+  telemetry.recordHint();
+  const h = telemetry.measureInput(() => hintMessage(hist[hist.length - 1], gameMode));
   const el = $('help');
   if (el) el.textContent = h.text;
 }
@@ -114,6 +122,18 @@ function copyReplay() {
   navigator.clipboard?.writeText(json).catch(() => {});
   const el = $('help');
   if (el) el.textContent = `Replay copied (${moves.length} moves).`;
+}
+
+function copyPlaytestRow() {
+  const current = hist[hist.length - 1];
+  const row = telemetry.exportCsvRow({
+    chart: current.map,
+    soundEnabled: audio.isEnabled(),
+    won: !current.dead && current.i === 8,
+  });
+  navigator.clipboard?.writeText(row).catch(() => {});
+  const el = $('help');
+  if (el) el.textContent = 'Playtest CSV row copied.';
 }
 
 function draw() {
@@ -191,6 +211,7 @@ function draw() {
                <button type="button" data-action="adapt" data-focus-id="adapt">New adaptive chart</button>`
         }
         <button type="button" data-action="copy-replay">Copy replay</button>
+        ${qaEnabled ? '<button type="button" data-action="copy-csv">Copy QA CSV</button>' : ''}
       </div>
       <div id="help"></div>
     `;
@@ -268,6 +289,7 @@ function draw() {
   bind('rewind', () => $('undo').click());
   bind('adapt', adaptChart);
   bind('copy-replay', copyReplay);
+  bind('copy-csv', copyPlaytestRow);
   bind('next-stage', () => {
     $('stage').selectedIndex = ($('stage').selectedIndex + 1) % 3;
     fresh();
@@ -310,6 +332,7 @@ $('undo').onclick = () => {
   audio.stop();
   if (hist.length > 1) {
     assists++;
+    telemetry.recordRewind();
     hist.pop();
     moves.pop();
   }
