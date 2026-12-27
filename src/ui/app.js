@@ -1,5 +1,6 @@
-import { start, advance, choices, nextChart, words, names } from '../engine/core.js';
-import { hintMessage, analyzeCounterfactual } from '../engine/solver.js';
+import { start, advance, choices, countPaths, nextChart, words, names } from '../engine/core.js';
+import { hintMessage, analyzeCounterfactual, findRecoveryTurn } from '../engine/solver.js';
+import { dailyChart } from '../engine/daily.js';
 import { serializeReplay } from '../engine/replay.js';
 import { createAudioPlayer } from '../audio/player.js';
 import { createDeltaScene } from '../scene/deltaScene.js';
@@ -99,6 +100,14 @@ function adaptChart() {
   fresh();
 }
 
+function loadDaily() {
+  const d = dailyChart();
+  maps[3] = d.map;
+  $('stage').options[3] = new Option(`Daily ${d.date} · ${d.map}`, 3);
+  $('stage').selectedIndex = 3;
+  fresh();
+}
+
 function copyReplay() {
   const current = hist[hist.length - 1];
   const json = serializeReplay(current.map, moves, gameMode);
@@ -153,17 +162,27 @@ function draw() {
   `;
 
   if (end) {
+    const endingBadge = s.dead
+      ? '<span class="badge badge-loss">SIGNAL LOST</span>'
+      : s.fuse
+        ? '<span class="badge badge-perfect">PERFECT RADIO SILENCE</span>'
+        : '<span class="badge badge-jammed">ONE FUSE WELL SPENT</span>';
     const title = s.dead ? `${names[activeBoat]} followed the fake.` : 'Both boats made it home.';
+    const totalPaths = countPaths(start(s.map));
     const detail = s.dead
       ? `“You sent me into the flood.” The flood joined ${names[activeBoat]} from #${s.attack[0] + 1} to ${words[Number(s.map[i])]} from #${s.attack[1] + 1}.`
-      : `“We made it. Both of us.” ${s.fuse ? 'Perfect radio silence.' : 'One fuse well spent.'}`;
+      : `“We made it. Both of us.” ${s.fuse ? 'Zero jammers spent.' : 'Jammer spent cleanly.'} (${assists} assist${assists === 1 ? '' : 's'} · ${totalPaths}/256 winning routes on chart ${s.map}).`;
     const connector = s.dead
       ? renderSpliceConnectors(s.tape, s.attack, names, words, activeBoat, Number(s.map[i]), false)
       : '';
+    const recovery = s.dead ? findRecoveryTurn(hist, gameMode) : null;
+    const recoveryHtml = recovery ? `<div class="recovery-note">${recovery.text}</div>` : '';
     panel += `
+      ${endingBadge}
       <div class="turn-head">${skipperSilhouette(activeBoat)}<h2>${title}</h2></div>
       <p>${detail}</p>
       ${connector}
+      ${recoveryHtml}
       <div class="row">
         ${
           s.dead
@@ -286,6 +305,7 @@ $('mute').onclick = () => {
 };
 $('reset').onclick = fresh;
 $('stage').onchange = fresh;
+if ($('daily')) $('daily').onclick = loadDaily;
 $('undo').onclick = () => {
   audio.stop();
   if (hist.length > 1) {
