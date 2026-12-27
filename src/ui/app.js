@@ -6,6 +6,7 @@ import { createAudioPlayer } from '../audio/player.js';
 import { createDeltaScene } from '../scene/deltaScene.js';
 import { skipperSilhouette, renderSpliceConnectors } from './visuals.js';
 import { createTelemetry } from './telemetry.js';
+import { createOscilloscope } from './oscilloscope.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,7 +20,14 @@ const gameMode = ['splice', 'replay', 'off'].includes(rawMode) ? rawMode : 'spli
 const qaEnabled = params.get('qa') === '1';
 
 const audio = createAudioPlayer();
-const scene3d = createDeltaScene($('delta-canvas'));
+const scope = createOscilloscope($('radio-scope'));
+const scene3d = createDeltaScene($('delta-canvas'), {
+  onSelectRoute(route) {
+    const s = hist[hist.length - 1];
+    if (!s || s.dead || s.i >= 8) return;
+    if (route !== Number(s.map[s.i])) choose(route);
+  },
+});
 const telemetry = createTelemetry({ mode: gameMode, qaEnabled });
 
 let assists = 0;
@@ -49,6 +57,9 @@ function choose(route) {
     const next = advance(s, route, false, gameMode);
     if (next.attack) {
       clips.push(11 - (s.i % 2), 12 + Number(s.map[s.i + 1]));
+      scope.pulse('fake');
+    } else {
+      scope.pulse('voice');
     }
     audio.say(clips);
     draw();
@@ -65,6 +76,7 @@ function send(jam) {
     if (jam) {
       // Jam abruptly suppresses the forged echo and fires 3D shockwave
       scene3d.triggerJam();
+      scope.pulse('jam');
       lastJammedFake = {
         tape: n.tape,
         attack: n.attack,
@@ -73,9 +85,11 @@ function send(jam) {
       };
     } else {
       clips.push(10 + (1 - (s.i % 2)), 12 + Number(s.map[s.i + 1]));
+      scope.pulse('fake');
       lastJammedFake = null;
     }
   } else {
+    scope.pulse('voice');
     lastJammedFake = null;
   }
 
@@ -149,12 +163,13 @@ function draw() {
 
   $('undo').disabled = i === 0;
 
-  // Sync Three.js 3D delta scene
+  // Sync Three.js 3D delta scene & oscilloscope
   scene3d.sync({
     hist,
     previewRoute: pick,
     isCounterfeit: Boolean(danger),
   });
+  scope.setMode(s.dead || danger ? 'fake' : pick !== null ? 'voice' : 'idle');
 
   // 8-column crossing rail
   const rail = [...s.map]
@@ -342,6 +357,37 @@ $('undo').onclick = () => {
 };
 $('vol-voice').oninput = (e) => audio.setVoiceVolume(e.target.value);
 $('vol-fake').oninput = (e) => audio.setFakeVolume(e.target.value);
-$('motion-toggle').onchange = (e) => scene3d.setReducedMotion(e.target.checked);
+$('motion-toggle').onchange = (e) => {
+  scene3d.setReducedMotion(e.target.checked);
+  scope.setReducedMotion(e.target.checked);
+};
+
+// Keyboard shortcuts: 1/2/3 preview route, Enter transmit, J jam, Z rewind, H hint, R restart, M mute
+window.addEventListener('keydown', (e) => {
+  if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  const s = hist[hist.length - 1];
+  const active = s && !s.dead && s.i < 8;
+
+  if (active && (key === '1' || key === '2' || key === '3')) {
+    const r = Number(key) - 1;
+    if (r !== Number(s.map[s.i])) choose(r);
+  } else if (active && key === 'enter' && pick !== null) {
+    e.preventDefault();
+    send(false);
+  } else if (active && key === 'j' && pick !== null) {
+    const next = advance(s, pick, false, gameMode);
+    if (next.attack && s.fuse) send(true);
+  } else if (key === 'z' || key === 'backspace') {
+    if (!$('undo').disabled) $('undo').click();
+  } else if (active && key === 'h') {
+    requestHint();
+  } else if (key === 'r') {
+    fresh();
+  } else if (key === 'm') {
+    $('mute').click();
+  }
+});
 
 fresh();
