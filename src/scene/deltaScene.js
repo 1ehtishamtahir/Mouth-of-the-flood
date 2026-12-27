@@ -185,7 +185,7 @@ export function createDeltaScene(container, { onSelectRoute } = {}) {
       }
       wasDead = Boolean(state.dead);
       channels.sync(state, previewRoute, isCounterfeit);
-      boats.syncFromHistory(hist, previewRoute);
+      boats.syncFromHistory(hist, previewRoute, isCounterfeit);
     },
     triggerJam() {
       shakeIntensity = 0.35;

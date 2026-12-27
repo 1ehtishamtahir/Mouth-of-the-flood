@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { makeTextSprite } from './labels.js';
 
 export const CHANNEL_X = [-5.2, 0, 5.2]; // 0: Bell, 1: Mill, 2: Jetty
 export const TIER_Z = [6.4, 2.2, -2.0, -6.2]; // Crossings 1..4 toward lighthouse
+const CHANNEL_LABELS = ['[1] BELL', '[2] MILL', '[3] JETTY'];
 
 /**
  * Creates 3D Bell / Mill / Jetty channel markers (4 tiers x 3 channels)
@@ -32,7 +34,26 @@ export function createChannels(scene) {
     const lane = new THREE.Mesh(laneGeo, laneMat);
     lane.position.set(CHANNEL_X[r], -0.02, 0.1);
     group.add(lane);
+
+    // Floating 3D channel signpost at the entrance of each waterway
+    const sign = makeTextSprite(CHANNEL_LABELS[r], {
+      color: '#f6efd6',
+      border: '#86d5bf',
+      scale: 2.8,
+    });
+    sign.position.set(CHANNEL_X[r], 1.65, 8.6);
+    group.add(sign);
   }
+
+  // Floating "FLOODED" hazard tag that snaps above the current turn's blocked buoy
+  const floodedTag = makeTextSprite('✕ FLOODED', {
+    color: '#ff9878',
+    bg: 'rgba(58,20,18,0.9)',
+    border: '#ff5a45',
+    scale: 2.5,
+  });
+  floodedTag.visible = false;
+  group.add(floodedTag);
 
   // 12 Buoys (4 tiers x 3 routes)
   for (let tier = 0; tier < 4; tier++) {
@@ -150,6 +171,13 @@ export function createChannels(scene) {
   function sync(state, previewRoute, isCounterfeit) {
     activeTier = Math.min(3, Math.floor(state.i / 2));
     activeBlocked = state.i < 8 && !state.dead ? Number(state.map[state.i]) : -1;
+
+    if (activeBlocked >= 0) {
+      floodedTag.position.set(CHANNEL_X[activeBlocked], 2.25, TIER_Z[activeTier]);
+      floodedTag.visible = true;
+    } else {
+      floodedTag.visible = false;
+    }
 
     for (let tier = 0; tier < 4; tier++) {
       for (let r = 0; r < 3; r++) {
