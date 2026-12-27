@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "project": "Mouth of the Flood",
+  "activeSource": "local-flite-cmu-us-slt",
+  "elevenLabsIncluded": false,
+  "sponsorClaimEligible": false,
+  "attributionNotice": "src/audio/Flite-Notice.txt",
+  "fallbackGenerator": "scripts/audio-flite.py",
+  "splicePlaybackRate": 0.79,
+  "clips": [
+    { "id": 0, "file": "src/audio/clips/0.wav", "role": "boat-name", "text": "Noor", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Replaceable with final licensed/recorded dispatcher take" },
+    { "id": 1, "file": "src/audio/clips/1.wav", "role": "boat-name", "text": "Pip", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Replaceable with final licensed/recorded dispatcher take" },
+    { "id": 2, "file": "src/audio/clips/2.wav", "role": "route-code", "text": "Bell", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Must stay acoustically distinct from Mill and Jetty at 0.79x" },
+    { "id": 3, "file": "src/audio/clips/3.wav", "role": "route-code", "text": "Mill", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Must stay acoustically distinct from Bell and Jetty at 0.79x" },
+    { "id": 4, "file": "src/audio/clips/4.wav", "role": "route-code", "text": "Jetty", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Must stay acoustically distinct from Bell and Mill at 0.79x" },
+    { "id": 5, "file": "src/audio/clips/5.wav", "role": "status-line", "text": "I can see the lighthouse.", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Played when Noor docks safely on turn 7" },
+    { "id": 6, "file": "src/audio/clips/6.wav", "role": "ending-win", "text": "We made it. Both of us.", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Played when both boats dock safely" },
+    { "id": 7, "file": "src/audio/clips/7.wav", "role": "jam-reaction", "text": "Wait. Did you say that twice?", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Played when jammer cancels a counterfeit" },
+    { "id": 8, "file": "src/audio/clips/8.wav", "role": "ending-loss", "text": "You sent me into the flood.", "source": "Flite CMU US SLT", "licensedForRelease": true, "notes": "Played when an unjammed counterfeit sinks a boat" }
+  ]
+}
