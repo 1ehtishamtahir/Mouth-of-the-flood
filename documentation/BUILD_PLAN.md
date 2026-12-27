@@ -3,7 +3,7 @@
 **Target Event**: Ultimate AI Game Hackathon (Starfield Labs)  
 **Target Submission**: 29 January 2027, 18:00 PKT (Hard deadline: 31 Jan 23:59 Warsaw / 1 Feb 03:59 PKT)  
 **Effort Budget**: 104 solo hours (27 Dec 2026 – 31 Jan 2027)  
-**Core Constraint**: Zero runtime backend, zero API keys, zero runtime LLM inference. Pure browser HTML/CSS/JS with deterministic rules, bounded search, and pre-rendered audio/art.
+**Core Constraint**: Zero runtime backend, zero API keys, zero runtime LLM inference. Browser **Three.js 3D** scene + HTML/CSS/JS Station 08 console with deterministic rules, bounded search, and pre-rendered audio.
 
 ---
 
@@ -21,11 +21,16 @@ Mouth of the flood/
 │   ├── audio/
 │   │   ├── player.js          # Serial-cancelled HTML5 Audio queue, 0.79x splice pitch-shift, per-channel levels
 │   │   └── clips/             # 0.wav..8.wav (local Flite fallback) + final licensed/ElevenLabs clips
+│   ├── scene/
+│   │   ├── deltaScene.js      # Three.js 3D renderer, camera, lighting, midnight fog, resize & reduced-motion
+│   │   ├── water.js           # Animated 3D flooded delta water surface & storm rain/mist particles
+│   │   ├── boats.js           # 3D skiff meshes (Noor & Pip), lanterns, wakes, docking & sink animations
+│   │   └── channels.js        # 3D Bell/Mill/Jetty buoys, submerged rooftops, lighthouse beacon, splice/jam FX
 │   ├── ui/
 │   │   ├── app.js             # State controller (hist stack, assists, preview, commit, rewind, adapt)
-│   │   ├── render.js          # DOM rendering, focus restoration, ARIA live regions
-│   │   ├── visuals.js         # Delta wakes, 4-buoy lantern progression, source-to-syllable SVG connectors
-│   │   └── styles.css         # Responsive layout (360px–1300px+), reduced-motion, high-contrast tokens
+│   │   ├── render.js          # Station 08 HUD overlay, focus restoration, ARIA live regions
+│   │   ├── visuals.js         # Source-to-syllable SVG connectors (#n/#m) linking forged words to tape slots
+│   │   └── styles.css         # Responsive console HUD overlay (360px–1300px+), reduced-motion, high-contrast tokens
 │   ├── assets/
 │   │   ├── backdrop.png       # Key art (1536x1024, optimized for web load <=5.2 MB total)
 │   │   └── portraits/         # Noor (angular hood) & Pip (round cap) silhouettes
@@ -77,20 +82,17 @@ Mouth of the flood/
 
 ---
 
-### Phase 2 — Visual Clarity, Console & Delta UI (Days 7–11 | Jan 2–6 | 15h)
-**Goal**: Eliminate the "looks like a form" risk and make the two-source forgery immediately legible at a glance.
+### Phase 2 — Three.js 3D Delta World & Station 08 Console HUD (Days 7–11 | Jan 2–6 | 15h)
+**Goal**: Build an atmospheric **Three.js 3D** flooded delta scene paired with a legible Station 08 radio console HUD so every crossing, counterfeit, jam, and sink plays out in 3D space.
 
-- [ ] **2.1 Source-to-Syllable Connectors (`visuals.js`)**: When a counterfeit is previewed or triggered, render explicit visual connectors (SVG lines + numbered badges `#n` / `#m`) linking the stolen boat name and stolen route directly back to their exact slots in the 3-call tape.
-- [ ] **2.2 Animated Delta Wakes & Lanterns**: Render two distinct skiff tracks with 4 buoy checkpoints each; advance Noor's and Pip's lanterns on each safe crossing and light each cleared checkpoint.
-- [ ] **2.3 Dry Shoreline / Docked State**: Visually dock Noor on the dry shoreline after turn 6 (`i === 7`) so it is unmistakable that she is safe and no longer targetable on turn 7.
-- [ ] **2.4 Distinct Skipper Silhouettes**: Add Noor (angular rain hood) and Pip (round cap) side-profile indicators so every transmission identifies its speaker by shape as well as color and text.
-- [ ] **2.5 Jammed Signal Feedback**: When `Jam + send` is triggered, abruptly cut the forged echo audio and render the counterfeit transcript struck through in the preview/log.
-- [ ] **2.6 Accessibility & Responsive Hardening**:
-  - Add `prefers-reduced-motion` support (disables wake/lantern animations, keeps static source highlights).
-  - Restore keyboard focus predictably after `draw()` re-renders.
-  - Verify legibility and zero horizontal overflow at `360px` and `1280px+` widths, with large touch targets.
+- [ ] **2.1 Three.js 3D Scene Core (`src/scene/deltaScene.js`)**: Set up WebGLRenderer, midnight petrol fog (`#031617`), camera framing the delta from Station 08, responsive resize handling, WebGL fallback, and `prefers-reduced-motion` static mode.
+- [ ] **2.2 Animated 3D Flooded Water & Atmosphere (`src/scene/water.js`)**: Build vertex-animated petrol water waves, submerged delta rooftops, rotating distant lighthouse beacon, and storm rain/mist particles.
+- [ ] **2.3 3D Channels, Buoys & Splice/Jam FX (`src/scene/channels.js`)**: Place Bell (`0`), Mill (`1`), and Jetty (`2`) 3D channel markers with 4 crossing tiers; illuminate flooded closures in coral red (`#FF9878`), safe channels in mint/amber, counterfeit preview pulses, and jammer shockwave rings.
+- [ ] **2.4 3D Rescue Skiffs — Noor & Pip (`src/scene/boats.js`)**: Build distinct 3D skiffs with warm amber lanterns and wakes; smoothly animate each skiff forward on safe crossings, dock Noor at the dry lighthouse shoreline on turn 6 (`i === 7`), and trigger a dramatic capsize/sink animation on an unjammed counterfeit.
+- [ ] **2.5 Source-to-Syllable Connectors & Console HUD (`src/ui/visuals.js`, `render.js`)**: Render SVG connectors + numbered badges (`#n`, `#m`) linking stolen counterfeit words directly to their 3-call tape slots, plus jammed strike-through transcript and Noor/Pip speaker silhouettes.
+- [ ] **2.6 Accessibility & Responsive Hardening**: Restore keyboard focus predictably after `draw()`, maintain `< 100 ms` input and `30+ fps` WebGL performance, and verify `360px` mobile and `1280px+` desktop layouts.
 
-**Exit Gate**: Both stolen sources are visually traceable without audio; `360px` and `1300px` Playwright checks pass with zero errors.
+**Exit Gate**: Full 3D Three.js delta animates crossings, closures, jams, docking, and sinks in sync with `core.js`; both stolen sources remain traceable without audio; `360px` and `1300px` checks pass.
 
 ---
 
@@ -157,12 +159,12 @@ Mouth of the flood/
 ### Hard Exclusions (Never Build in This Cycle)
 - Multiplayer, user accounts, databases, or leaderboards
 - Live microphone capture, voice cloning, or runtime LLM/cloud inference
-- 3D rendering (Three.js/Babylon.js), physics-based boat simulation, or open-world maps
+- Full rigid-body physics boat simulation or open-world free-roam maps (3D Three.js uses deterministic cinematic channel paths)
 - Procedural music or inventory systems
 
 ### Schedule-Slip Cut Order (If Behind Schedule)
 1. **Cut first**: Daily seed (`Could`, 6h)
 2. **Cut second**: Alternate ending variants & survivor portraits
-3. **Cut third**: Animated wakes/lanterns (fall back to static source highlights)
+3. **Cut third**: Extra 3D storm/rain particles & camera flourishes (keep core Three.js water, boats, buoys, and lighting)
 4. **Cut fourth**: ElevenLabs sponsor takes (fall back to local recorded/Flite speech; remove sponsor claim)
-5. **Never cut**: 3 verified charts (`20120120`, `20100102`, `20112102`), two-source splice preview with `#n`/`#m` labels, jammer/rewind, DFS hint solver, text captions, and clean hosted + offline HTML builds.
+5. **Never cut**: 3 verified charts (`20120120`, `20100102`, `20112102`), Three.js 3D delta scene, two-source splice preview with `#n`/`#m` labels, jammer/rewind, DFS hint solver, text captions, and clean hosted + offline HTML builds.
