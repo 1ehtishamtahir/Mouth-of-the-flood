@@ -30,3 +30,8 @@
 | 2026-12-27 00:12 | `b77d97f` | Updated `TODO.md` after Phase 0 completion | `documentation/TODO.md` | Done |
 | 2026-12-27 00:12 | `1276a1e` | Updated `AGENT_LOG.md` with Phase 0 commits and test results | `documentation/AGENT_LOG.md` | Done |
 | 2026-12-27 13:20 | `13dd6bd`, `11fe23d`, `d71f901` | Pivoted visual layer to **Three.js 3D** across `BUILD_PLAN.md`, `ARCHITECTURE.md`, and `GAME_DESIGN.md` (keeping pure deterministic `core.js` engine intact) | `documentation/BUILD_PLAN.md`, `ARCHITECTURE.md`, `GAME_DESIGN.md` | Done |
+| 2026-12-27 13:20 | `95703dc`, `a6551a0` | Updated `TODO.md` and `AGENT_LOG.md` for Three.js 3D pivot | `documentation/TODO.md`, `AGENT_LOG.md` | Done |
+| 2026-12-27 13:23 | `b9fc929` | Phase 1: Exported `words` and `names` constants from pure `src/engine/core.js` | `src/engine/core.js` | Done |
+| 2026-12-27 13:23 | `6e93636` | Phase 1: Added zero-DOM DFS solver (`solve`, `hintMessage`) and counterfactual analyzer (`analyzeCounterfactual`) | `src/engine/solver.js` | Done |
+| 2026-12-27 13:23 | `c9488a1` | Phase 1: Added versioned replay serializer & strict transition validator (`validateReplay`, `serializeReplay`, `parseReplay`) | `src/engine/replay.js` | Done |
+| 2026-12-27 13:23 | `3495a2c` | Phase 1: Added unit test suite covering solver, counterfactuals, A/B replay vs splice mode, and malformed replay rejection — all PASS alongside `verify.js` | `tests/phase1.test.js` | PASS |
