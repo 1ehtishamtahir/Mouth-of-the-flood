@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/verify.js && node tests/phase1.test.js && node tests/phase4.test.js",
+    "test": "node tests/verify.js && node tests/phase1.test.js && node tests/phase4.test.js && node tests/phase4-qa.test.js",
     "bench": "node tests/bench.js"
   },
   "dependencies": {
