@@ -93,3 +93,55 @@ export function analyzeCounterfactual(state, route, mode = 'splice') {
     explanation: `Fake · ${names[idleBoat]} (#${nameTurn + 1}), ${words[forgedRoute]} (#${routeTurn + 1}). ${actionHint}`,
   };
 }
+
+/**
+ * Walks backwards through a run's state history after a loss to find the
+ * latest turn where an alternate route (or jamming) opens a guaranteed win.
+ */
+export function findRecoveryTurn(hist, mode = 'splice') {
+  if (!Array.isArray(hist) || hist.length < 2) return null;
+  for (let idx = hist.length - 2; idx >= 0; idx--) {
+    const s = hist[idx];
+    const nextTaken = hist[idx + 1];
+    const takenCall = nextTaken?.tape?.[nextTaken.tape.length - 1];
+    const takenRoute = takenCall ? takenCall.route : -1;
+
+    // Pass 1: Prefer a non-jammed alternate route that opens a guaranteed win
+    for (const r of choices(s)) {
+      const v = advance(s, r, false, mode);
+      if (!v.dead && r !== takenRoute && solve(v, mode)) {
+        return {
+          turn: s.i,
+          callNumber: s.i + 1,
+          boat: names[s.i % 2],
+          route: r,
+          routeWord: words[r],
+          jam: false,
+          text: `Counterfactual: Rewind to #${s.i + 1} (${names[s.i % 2]}) and send ${words[r]} instead for a guaranteed rescue.`,
+        };
+      }
+    }
+
+    // Pass 2: Otherwise check if jamming a route at this turn opens a win
+    if (s.fuse) {
+      for (const r of choices(s)) {
+        const v = advance(s, r, false, mode);
+        if (v.dead) {
+          const jammed = advance(s, r, true, mode);
+          if (solve(jammed, mode)) {
+            return {
+              turn: s.i,
+              callNumber: s.i + 1,
+              boat: names[s.i % 2],
+              route: r,
+              routeWord: words[r],
+              jam: true,
+              text: `Counterfactual: Rewind to #${s.i + 1} (${names[s.i % 2]}) and Jam + send ${words[r]} for a guaranteed rescue.`,
+            };
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
