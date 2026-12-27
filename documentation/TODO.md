@@ -38,7 +38,7 @@
 - [x] Implement pure DFS hint solver & counterfactual diff helper in `src/engine/solver.js` (`6e93636`)
 - [x] Implement versioned replay serializer/validator (`src/engine/replay.js`) + `tests/phase1.test.js` (`c9488a1`, `3495a2c`)
 - [x] Wire `src/ui/` + `src/audio/` modules and hidden `?mode=replay` A/B playtest flag into the Three.js 3D app (`e4d5c5b`, `da1b036`)
-- [ ] Tighten first-turn tutorial & onboarding copy based on blind test feedback
+- [x] Tighten first-turn tutorial & onboarding copy with guided 2-turn coaching + full-screen 3D HUD overhaul (`0363c5a`, `d7def0c`, `63f5025`, `395c23b`, `6fb57bb`)
 
 ---
 
