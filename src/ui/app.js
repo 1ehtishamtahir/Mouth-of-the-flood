@@ -289,19 +289,21 @@ function draw() {
         ${watchOut}
       </div>
       ${coachTip}
-      <div class="routes">${routeCards}</div>
-      <div class="status-banner ${bannerClass}">${bannerText}</div>
-      <div class="actions">
-        <button type="button" data-action="send" data-focus-id="send" class="${danger ? 'btn-danger' : 'btn-primary'}" ${!previewNext ? 'disabled' : ''}>${
-          danger ? `Send anyway (loses ${names[idleBoat]})` : 'Transmit Order →'
-        }</button>
-        ${
-          danger && s.fuse
-            ? `<button type="button" class="btn-jam" data-action="jam" data-focus-id="jam">⚡ Jam &amp; Send</button>`
-            : ''
-        }
-        <button type="button" data-action="hint" data-focus-id="hint">Hint</button>
+      <div class="command-row">
+        ${routeCards}
+        <div class="actions">
+          <button type="button" data-action="send" data-focus-id="send" class="${danger ? 'btn-danger' : 'btn-primary'}" ${!previewNext ? 'disabled' : ''}>${
+            danger ? `Send (loses ${names[idleBoat]})` : 'Transmit →'
+          }</button>
+          ${
+            danger && s.fuse
+              ? `<button type="button" class="btn-jam" data-action="jam" data-focus-id="jam">⚡ Jam</button>`
+              : ''
+          }
+          <button type="button" data-action="hint" data-focus-id="hint">Hint</button>
+        </div>
       </div>
+      <div class="status-banner ${bannerClass}">${bannerText}</div>
       <div id="help"></div>
     `;
   }
