@@ -31,4 +31,4 @@ function nextChart(last,assists,rng=Math.random){
  let map=level==='Recovery'?'20120120':level==='Standard'?'20100102':'20112102'
  return {map,level,n:countPaths(start(map))}
 }
-if(typeof module!=='undefined')Object.assign(module.exports,{countPaths,nextChart})
+if(typeof module!=='undefined')Object.assign(module.exports,{countPaths,nextChart,words,names})
