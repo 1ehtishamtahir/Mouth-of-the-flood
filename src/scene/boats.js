@@ -6,11 +6,11 @@ function buildSkiffMesh(isPip) {
   const root = new THREE.Group();
 
   // Main Hull
-  const hullColor = isPip ? 0x264b47 : 0x1e404a;
+  const hullColor = isPip ? 0x366d66 : 0x2d5e6d;
   const hullMat = new THREE.MeshStandardMaterial({
     color: hullColor,
-    roughness: 0.55,
-    metalness: 0.25,
+    roughness: 0.45,
+    metalness: 0.2,
   });
   const hull = new THREE.Mesh(
     new THREE.BoxGeometry(isPip ? 1.25 : 1.0, 0.38, isPip ? 2.25 : 2.45),
@@ -82,9 +82,9 @@ function buildSkiffMesh(isPip) {
   const label = makeTextSprite(isPip ? 'PIP' : 'NOOR', {
     color: isPip ? '#86d5bf' : '#ffae54',
     border: isPip ? '#86d5bf' : '#ffae54',
-    scale: 2.3,
+    scale: 1.75,
   });
-  label.position.set(0, 2.05, 0);
+  label.position.set(0, 1.85, 0);
   root.add(label);
 
   // Expanding water wake

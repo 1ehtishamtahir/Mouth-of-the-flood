@@ -39,18 +39,18 @@ export function createChannels(scene) {
     const sign = makeTextSprite(CHANNEL_LABELS[r], {
       color: '#f6efd6',
       border: '#86d5bf',
-      scale: 2.8,
+      scale: 2.05,
     });
-    sign.position.set(CHANNEL_X[r], 1.65, 8.6);
+    sign.position.set(CHANNEL_X[r], 1.45, 7.6);
     group.add(sign);
   }
 
   // Floating "FLOODED" hazard tag that snaps above the current turn's blocked buoy
   const floodedTag = makeTextSprite('✕ FLOODED', {
     color: '#ff9878',
-    bg: 'rgba(58,20,18,0.9)',
+    bg: 'rgba(58,20,18,0.92)',
     border: '#ff5a45',
-    scale: 2.5,
+    scale: 1.9,
   });
   floodedTag.visible = false;
   group.add(floodedTag);
