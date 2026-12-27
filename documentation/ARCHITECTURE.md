@@ -1,7 +1,7 @@
 # Mouth of the Flood — Technical Architecture
 
 ## 1. System Overview
-**Mouth of the Flood** is a zero-backend, deterministic browser application written in vanilla HTML5, CSS3, and JavaScript. All game state, search logic, audio playback, and UI rendering execute locally in the client browser with `$0` runtime inference cost and zero external API dependencies.
+**Mouth of the Flood** is a zero-backend, deterministic 3D browser game built with **Three.js (WebGL)** for the live flooded delta environment and vanilla HTML5/CSS3/JS for the Station 08 radio console HUD. All game state, search logic, 3D rendering, audio playback, and UI updates execute locally in the client browser with `$0` runtime inference cost and zero external API dependencies.
 
 ```mermaid
 flowchart TB
@@ -13,18 +13,21 @@ flowchart TB
         GEN["nextChart(last, assists, rng)"]
     end
 
-    subgraph Runtime["Browser Controller (template.html / src/ui)"]
+    subgraph Runtime["Browser Controller & Three.js 3D View"]
         HIST["State History Stack (hist[])"]
         PREV["Speculative Preview (choose)"]
         HINT["Exhaustive DFS Solver (hint)"]
         AUDIO["Serial Audio Queue (say)"]
-        DOM["DOM Renderer (draw)"]
+        SCENE["Three.js 3D Delta (deltaScene.js)"]
+        DOM["Console HUD Renderer (draw)"]
     end
 
     START --> HIST
     HIST --> PREV --> ADV
     HIST --> HINT --> ADV
     HIST --> DOM
+    HIST --> SCENE
+    PREV --> SCENE
     PREV --> AUDIO
     GEN --> COUNT --> ADV
 ```
