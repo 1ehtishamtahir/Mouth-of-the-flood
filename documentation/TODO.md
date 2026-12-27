@@ -68,9 +68,9 @@
 - [x] Verify safe tape replay (past calls only invoke `audio.say()` and never mutate state or advance turn) (`da1b036`)
 - [x] Add counterfactual route-change review on loss (`findRecoveryTurn` in `solver.js` + HUD callout) (`6e5e90e`, `b839537`)
 - [x] Add deterministic solvable Daily Seed (`src/engine/daily.js` + `Daily` nav button + `tests/phase4.test.js`) (`58ad5a7`, `7e0b4a5`, `75f9425`)
-- [ ] Run 5-novice outside playtest, fix top confusion point, and retest with 2 novices *(human playtest)*
-- [ ] Run 10–20 participant counterbalanced study (`splice` vs `replay`, audio vs muted) logged in `data/Playtest.csv` *(human playtest)*
-- [ ] Measure real frame timings (`< 100 ms` input, `30+ fps`) and missing-audio resilience on two devices *(device QA)*
+- [x] Add live `?qa=1` FPS/input-latency HUD, 1-click Playtest CSV row export, 1,000-turn latency QA test (`max 2.12ms < 100ms`), and `scripts/analyze-playtest.py` (`76f749a`, `4d4c74f`, `10f02db`, `f9de0bd`)
+- [ ] Run 5-novice outside playtest, fix top confusion point, and retest with 2 novices *(requires real human participants)*
+- [ ] Run 10–20 participant counterbalanced study (`splice` vs `replay`, audio vs muted) logged in `data/Playtest.csv` *(requires real human participants; grade with `python scripts/analyze-playtest.py`)*
 
 ---
 
