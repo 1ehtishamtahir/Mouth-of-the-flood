@@ -74,7 +74,8 @@ Set at **Station 08** in a fictional South Asian flooded delta during a midnight
 | **Parchment** | `#F6EFD6` | Primary body copy and headlines |
 
 - **Typography**: `Georgia` for display titles and narrative headings; `system-ui` for controls/body; `monospace` for tide chart columns, call numbers, and station logs.
-- **Planned Visual Upgrades**: Thin visual connectors from stolen syllables to tape slots, 4-buoy animated lantern wakes per boat, dry shoreline dock indicator, Noor/Pip side-profile silhouettes, struck-through jammed transcript, and `prefers-reduced-motion` support.
+- **3D Visual Layer (Three.js)**: Real-time midnight flooded delta rendered in Three.js with animated petrol water waves, submerged rooftops, rotating lighthouse beacon, 3D Bell/Mill/Jetty channel buoys (coral red for flooded closures, mint/amber for safe paths), two 3D lantern-lit rescue skiffs (Noor & Pip) animating across 4 crossings, dry shoreline docking, capsize/sink animation on unjammed counterfeits, jammer shockwave rings, and `prefers-reduced-motion` support.
+- **Console HUD Upgrades**: Thin SVG connectors from stolen syllables to tape slots, Noor/Pip side-profile silhouettes, and struck-through jammed transcripts.
 
 ---
 
@@ -87,4 +88,4 @@ Set at **Station 08** in a fictional South Asian flooded delta during a midnight
 ---
 
 ## 8. Scope Cut List
-**Excluded by design**: multiplayer, user accounts, microphone input, voice cloning, live LLM chat, 3D graphics, physics-based boats, open-world navigation, inventory, leaderboards, and procedural music.
+**Excluded by design**: multiplayer, user accounts, microphone input, voice cloning, live LLM chat, rigid-body boat physics, open-world free-roam navigation, inventory, leaderboards, and procedural music.
